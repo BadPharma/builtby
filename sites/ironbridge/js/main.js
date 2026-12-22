@@ -23,7 +23,8 @@ if(!reduce&&gsap&&ScrollTrigger&&SplitText){
 }
 // WebGL backdrop: smoke-like noise, pointer light, scroll shifts the colour
 (async()=>{
-  if(reduce)return;
+  // cheap devices get the CSS smoke only; three.js is never fetched
+  if(reduce||matchMedia('(pointer: coarse)').matches||(navigator.hardwareConcurrency||8)<4){root.classList.add('lite');return}
   const canvas=document.getElementById('gl');
   try{
     const c=document.createElement('canvas');
@@ -36,7 +37,7 @@ if(!reduce&&gsap&&ScrollTrigger&&SplitText){
       fragmentShader:`precision highp float;uniform float t,s;uniform vec2 res,m;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float fbm(vec2 p){float a=.5,v=0.;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float fbm(vec2 p){float a=.5,v=0.;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
 void main(){vec2 uv=gl_FragCoord.xy/res;vec2 p=uv*vec2(res.x/res.y,1.)*2.2;
 vec2 q=vec2(fbm(p+vec2(0.,t*.05)),fbm(p+vec2(5.2,1.3)-t*.04));
 float f=fbm(p+3.*q+vec2(s*1.5,t*.03));
@@ -56,8 +57,11 @@ gl_FragColor=vec4(col,1.);}`});
     let run=true,vis=true,on=false;const go2=()=>{const w=run&&vis;if(w&&!on){on=true;requestAnimationFrame(loop)}};
     document.addEventListener('visibilitychange',()=>{run=!document.hidden;go2()});
     addEventListener('orientationchange',()=>setTimeout(size,200));
-    new IntersectionObserver(e=>{vis=e[0].isIntersecting;go2()}).observe(canvas);
-    const loop=(now=0)=>{if(!(run&&vis)){on=false;return}u.t.value=now/1000;
+    // canvas is fixed so watch the hero: stop drawing once it has scrolled away
+    new IntersectionObserver(e=>{vis=e[0].isIntersecting;go2()}).observe(document.querySelector('.hero')||canvas);
+    let last=0;
+    const loop=(now=0)=>{if(!(run&&vis)){on=false;return}
+      if(now-last<22){requestAnimationFrame(loop);return}last=now;u.t.value=now/1000;
       if(coarse)tgt.set(.5+.3*Math.cos(now/5000),.5+.25*Math.sin(now/7000));u.m.value.lerp(tgt,.06);
       const mx=document.body.scrollHeight-innerHeight;u.s.value=mx>0?scrollY/mx:0;
       r.render(sc,cam);requestAnimationFrame(loop)};

@@ -53,4 +53,9 @@ address{font-style:normal;font-size:1.5rem;line-height:1.5}
 footer{padding:2rem clamp(1rem,4vw,3rem);font-size:.9rem;border-top:1px solid rgba(237,230,216,.25)}
 /* JS-driven reveals only start hidden once the script has run */
 .btn,.tiers h3{min-width:44px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* static smoke for phones, low-core and reduced-motion: no WebGL */
+.lite body{background:radial-gradient(60% 45% at 25% 20%,rgba(122,27,34,.9),transparent 70%),radial-gradient(55% 40% at 80% 60%,rgba(47,74,102,.45),transparent 70%),radial-gradient(70% 50% at 50% 100%,rgba(217,87,63,.18),transparent 70%),linear-gradient(160deg,var(--ox),var(--blood) 55%,var(--ink));background-attachment:fixed}
+@media(prefers-reduced-motion:no-preference){
+.lite body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 30% 30%,rgba(217,87,63,.14),transparent 70%),radial-gradient(35% 30% at 70% 70%,rgba(47,74,102,.25),transparent 70%);animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(8%,-6%,0) scale(1.15)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
