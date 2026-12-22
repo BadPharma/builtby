@@ -6,7 +6,7 @@ a{color:var(--green)}a:focus-visible,button:focus-visible,input:focus-visible{ou
 .wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
 header.top{padding:1.1rem 0;border-bottom:2px solid var(--ink);position:relative;z-index:5;background:var(--chalk)}
 header.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
-.sign{font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.sign{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
 nav a{margin-left:1.25rem;font-size:1rem}
 .hero{padding:4rem 1.25rem 3rem}
 .hero h1{font-size:clamp(2.6rem,7.5vw,5.6rem);margin:0 0 1rem;max-width:12ch;font-weight:800}
@@ -32,7 +32,7 @@ nav a{margin-left:1.25rem;font-size:1rem}
 .tolet label{display:block;font-size:.95rem;margin-bottom:.3rem}
 .tolet input{width:100%;font:700 1.1rem "Bricolage Grotesque",Arial,sans-serif;padding:.6rem .7rem;border:2px solid var(--ink);background:var(--chalk);color:var(--ink);border-radius:2px}
 .swatches{display:flex;gap:.5rem;margin:.8rem 0 1rem}
-.swatches button{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--s);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);cursor:pointer}
+.swatches button{width:2.75rem;height:2.75rem;border-radius:50%;background:var(--s);border:3px solid #fff;box-shadow:0 0 0 2px var(--ink);cursor:pointer}
 .swatches button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink),0 0 0 5px var(--brass)}
 .pavement{position:absolute;left:0;right:0;bottom:0;height:14vh;z-index:0;background:var(--ink);border-top:6px solid #2c3d34}
 .pavement:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:4px dashed #5b6e62}
