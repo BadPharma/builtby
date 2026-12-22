@@ -6,13 +6,13 @@
 <link rel="stylesheet" href="style.css"></head>
 <body data-email="info@amalsolomons.com">
 <header class="top"><div class="wrap"><a class="sign" href="#">Amal Solomons</a>
-<nav><a href="#street">Concept builds</a><a href="#prices">Prices</a><a href="#about">About</a><a href="#toolbox">Toolbox</a><a href="#contact">Contact</a></nav></div></header>
+<nav><a href="#street">Concept builds</a><a href="#prices">What I build</a><a href="#about">About</a><a href="#toolbox">Toolbox</a><a href="#contact">Get a quote</a></nav></div></header>
 <main>
 <div class="wrap hero">
 <h1>Websites for the shop on your high street.</h1>
 <p>I'm Amal, a freelance web builder in London. I build clear, fast, mobile-friendly sites for small businesses, with the price agreed in writing before I start.</p>
 <p class="for">For small UK businesses: shops, trades and local services.</p>
-<p class="cta"><a class="btn" href="mailto:info@amalsolomons.com" id="heromail">Email Amal</a> <a class="btn alt" href="#street">Walk down the street</a></p>
+<p class="cta"><a class="btn" href="#contact" id="heromail">Ask for a quote</a> <a class="btn alt" href="#street">Walk down the street</a></p>
 <ul class="awns" aria-label="The five concept builds"><li><a href="sites/voltspoke/index.html" style="--c:#0B3A5B"><i></i>Volt &amp; Spoke</a></li><li><a href="sites/northlight/index.html" style="--c:#17307A"><i></i>Northlight Architects</a></li><li><a href="salon.html" style="--c:#3f6b52"><i></i>Lark Hair Studio</a></li><li><a href="plumber.html" style="--c:#1d3b6b"><i></i>Fenwick &amp; Daughter</a></li><li><a href="sites/ironbridge/index.html" style="--c:#7A1B22"><i></i>Ironbridge Boxing Club</a></li></ul>
 </div>
 
@@ -56,15 +56,15 @@
 <li><a href="bakery.html">Rye &amp; Ember</a> <span>Bakery. Warm-at-8 sourdough. Letters prove up like dough, and a ticker runs across the page.</span></li>
 </ul></div></section>
 
-<section id="prices"><div class="wrap"><h2>Prices, agreed first</h2>
+<section id="prices"><div class="wrap"><h2>What I can build</h2>
 <ul class="price">
-<li><span>Site fix<small>I find and fix the problem, tested on phone and desktop.</small></span><b><em>from</em> £150</b></li>
-<li><span>One-page site<small>One polished page with a contact form.</small></span><b><em>from</em> £250</b></li>
-<li><span>Website refresh<small>New look for your existing site, mobile-ready, faster.</small></span><b><em>from</em> £500</b></li>
-<li><span>Business website<small>Up to five pages, contact form, basic search-engine set-up.</small></span><b><em>from</em> £600</b></li>
-<li><span>Online shop<small>Up to 30 products and secure checkout.</small></span><b><em>from</em> £1,200</b></li>
+<li><span>Site fix<small>I find and fix the problem, tested on phone and desktop.</small></span></li>
+<li><span>One-page site<small>One polished page with a contact form.</small></span></li>
+<li><span>Website refresh<small>New look for your existing site, mobile-ready, faster.</small></span></li>
+<li><span>Business website<small>Up to five pages, contact form, basic search-engine set-up.</small></span></li>
+<li><span>Online shop<small>Up to 30 products and secure checkout.</small></span></li>
 </ul>
-<p class="note">Prices are starting points for typical jobs. Scope, price and payment (50% deposit, 50% on completion) are agreed in writing before any work starts; if your job is bigger or odder, the quote says so.</p></div></section>
+<p class="note">Ask me for a price. I will send a written quote before any work starts, with the scope and payment (50% deposit, 50% on completion) spelled out.</p></div></section>
 
 <section><div class="wrap"><h2>How it works</h2>
 <ol class="steps"><li>Tell me what your business does and what you have already (logo, photos, text).</li>
@@ -87,9 +87,25 @@
 <div><dt>Scope and price</dt><dd>Agreed in writing before any work starts.</dd></div>
 </dl></div></section>
 
-<section id="contact"><div class="wrap"><h2>Tell me about your business</h2>
-<p>Two lines is enough: what you do and what you want from a website. I aim to reply the same working day.</p>
-<p><a class="btn" id="email" href="mailto:info@amalsolomons.com">Email Amal</a></p></div></section>
+<section id="contact"><div class="wrap"><h2>Ask for a quote</h2>
+<p>Tell me a little about your business and I will send a written quote. I aim to reply the same working day.</p>
+<form id="quote" class="quote" action="mailto:info@amalsolomons.com" method="post" enctype="text/plain" novalidate>
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" required></label>
+<label>Business name<input name="biz" autocomplete="organization"></label>
+<label>What do you need?<select name="need" required>
+<option value="">Choose one</option><option>Fix a problem on my site</option><option>One-page site</option><option>Refresh my existing site</option><option>Business website (up to five pages)</option><option>Online shop</option><option>Not sure yet</option></select></label>
+<label>What does your business do?<textarea name="about" rows="3" required></textarea></label>
+<label>Your current website, if you have one<input name="url" type="url" inputmode="url" placeholder="https://"></label>
+<label>Do you have text and photos ready?<select name="content"><option>Not sure</option><option>Yes, both</option><option>Some</option><option>No, I would like help</option></select></label>
+<label>When would you like it live?<input name="when" placeholder="e.g. within a month"></label>
+<label>Anything else I should know?<textarea name="more" rows="2"></textarea></label>
+<p class="note">This opens your email app with the request filled in. Nothing is sent until you press send, and this page stores nothing. <a href="privacy.html">Privacy</a>.</p>
+<p><button class="btn" type="submit">Prepare my quote request</button></p>
+<p id="qmsg" class="note" role="status" tabindex="-1"></p>
+<div id="qfallback" hidden><p class="note">No email app opened? Copy the request and send it to <a id="qaddr" href="#"></a>.</p><textarea id="qtext" rows="8" readonly></textarea><p><button class="btn alt" type="button" id="qcopy">Copy request</button></p></div>
+</form>
+<p class="note">Prefer to write it yourself? <a id="email" href="mailto:info@amalsolomons.com">Email Amal</a>.</p></div></section>
 <section id="toolbox"><div class="wrap"><h2>What is in the toolbox</h2>
 <p class="lede">This is the technical bit, and you can skip it. These are the ready-made tools behind the movement on the concept sites. They are well known and small, so pages stay quick. I only use them where they help your customers, and I will tell you if a plain page suits you better.</p>
 <dl class="tools">

@@ -73,3 +73,9 @@ nav a{display:inline-block;padding:.6rem 0}
 footer .wrap{line-height:1.6}
 footer .fl{display:inline-block;padding:.7rem 0;min-height:44px}
 .legal{max-width:40rem;padding-top:3rem;padding-bottom:3rem}.legal h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 1rem}.legal h2{font-size:1.5rem;margin:2rem 0 .5rem}.legal p,.legal li{margin:0 0 .8rem}
+.quote{max-width:40rem;display:grid;gap:1rem}
+.quote label{display:grid;gap:.3rem;font-weight:600}
+.quote input,.quote select,.quote textarea{font:inherit;font-weight:400;font-size:1rem;min-height:44px;padding:.55rem .7rem;border:2px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.quote input:focus-visible,.quote select:focus-visible,.quote textarea:focus-visible,.quote button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.quote button.btn{border:0;cursor:pointer;font-family:inherit}
+#qmsg:empty{display:none}
