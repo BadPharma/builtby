@@ -1,0 +1,19 @@
+Options -Indexes
+# HTTPS only
+RewriteEngine on
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+# Never serve hidden or deploy files
+<FilesMatch "^\.|\.(ya?ml|log|ini|sh|bak|sql|lock|env)$">
+  Require all denied
+</FilesMatch>
+AddType font/woff2 .woff2
+AddType image/webp .webp
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+</IfModule>

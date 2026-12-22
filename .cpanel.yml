@@ -1,0 +1,8 @@
+# cPanel Git deployment for builtby.amalsolomons.com.
+# Repo root = the contents of the portfolio/ folder. cPanel > Git Version Control > Manage > Deploy HEAD Commit.
+# DEPLOYPATH must match the subdomain's document root in cPanel (Domains > builtby.amalsolomons.com).
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/builtby.amalsolomons.com/
+    - /bin/mkdir -p ${DEPLOYPATH}
+    - /bin/cp -R *.html *.js style.css fonts sites vendor .htaccess ${DEPLOYPATH}
