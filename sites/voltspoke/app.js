@@ -7,7 +7,7 @@
   var svg = document.getElementById('bike');
   var slider = document.getElementById('explode');
   var help = document.getElementById('explode-help');
-  var parts = Array.prototype.slice.call(svg.querySelectorAll('.part'));
+  var parts = Array.prototype.slice.call(svg.querySelectorAll('.part')).sort(function (a, b) { return a.dataset.n - b.dataset.n; });
   var items = document.querySelectorAll('#partlist li');
   var tl = null;
 
