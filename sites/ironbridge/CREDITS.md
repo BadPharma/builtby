@@ -9,4 +9,4 @@ None. All visuals are generated (WebGL shader, CSS and type). No stock photos us
   (not MIT: not for use in a tool that competes with GSAP's own)
 
 ## Fonts (Google Fonts, SIL Open Font Licence)
-- Anybody, Barlow
+- Alfa Slab One, Barlow
