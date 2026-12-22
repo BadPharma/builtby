@@ -71,29 +71,28 @@ document.querySelectorAll('.swatches button').forEach((b) => b.addEventListener(
 hang();
 document.getElementById('email').href = mailto('Website enquiry');
 
-// Quote request: builds an email in the visitor's mail app; nothing is stored or sent by this page.
+// Quote request: posted to quote.php, which emails it to the site owner.
 const qf = document.getElementById('quote');
 if (qf) {
-  const msg = document.getElementById('qmsg'), box = document.getElementById('qfallback'), txt = document.getElementById('qtext');
-  document.getElementById('qaddr').textContent = email; document.getElementById('qaddr').href = `mailto:${email}`;
-  qf.addEventListener('submit', (e) => {
+  const msg = document.getElementById('qmsg'), f = qf.elements, btn = qf.querySelector('button[type=submit]');
+  f.t.value = Date.now();
+  qf.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const f = qf.elements, miss = ['name', 'email', 'need', 'about'].filter((k) => !f[k].value.trim());
+    const miss = ['name', 'email', 'need', 'about'].filter((k) => !f[k].value.trim());
     if (miss.length || !f.email.checkValidity() || !f.url.checkValidity()) {
       const bad = miss.length ? f[miss[0]] : (!f.email.checkValidity() ? f.email : f.url);
       msg.textContent = bad === f.email ? 'Please check your email address.' : bad === f.url ? 'Please start the website address with https://' : 'Please fill in your name, email, what you need and what your business does.';
       bad.focus(); return;
     }
-    const line = (k, v) => (v.trim() ? `${k}: ${v.trim()}\n` : '');
-    const body = `Quote request\n\n${line('Name', f.name.value)}${line('Email', f.email.value)}${line('Business', f.biz.value)}${line('Needs', f.need.value)}${line('What the business does', f.about.value)}${line('Current site', f.url.value)}${line('Text and photos', f.content.value)}${line('Wanted live', f.when.value)}${line('Other', f.more.value)}`;
-    const subject = `Quote request${f.biz.value.trim() ? ' from ' + f.biz.value.trim() : ''}`;
-    txt.value = body; box.hidden = false;
-    msg.textContent = 'Opening your email app. If nothing opens, copy the request below and send it yourself.';
-    msg.focus();
-    location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
-  document.getElementById('qcopy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(txt.value); msg.textContent = 'Copied. Paste it into an email.'; }
-    catch { txt.select(); msg.textContent = 'Press and hold the text, then copy it.'; }
+    btn.disabled = true; msg.textContent = 'Sending...';
+    try {
+      const res = await fetch(qf.action, { method: 'POST', body: new FormData(qf), headers: { Accept: 'application/json' } });
+      const data = await res.json();
+      msg.textContent = data.message;
+      if (data.ok) { qf.reset(); qf.querySelectorAll('label,button').forEach((el) => { el.hidden = true; }); }
+    } catch {
+      msg.textContent = `Sorry, that did not send. Please email ${email} instead.`;
+    }
+    btn.disabled = false; msg.focus();
   });
 }

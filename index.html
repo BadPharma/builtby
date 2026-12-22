@@ -89,7 +89,8 @@
 
 <section id="contact"><div class="wrap"><h2>Ask for a quote</h2>
 <p>Tell me a little about your business and I will send a written quote. I aim to reply the same working day.</p>
-<form id="quote" class="quote" action="mailto:info@amalsolomons.com" method="post" enctype="text/plain" novalidate>
+<form id="quote" class="quote" action="quote.php" method="post" novalidate>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="t" value="">
 <label>Your name<input name="name" autocomplete="name" required></label>
 <label>Your email<input name="email" type="email" autocomplete="email" required></label>
 <label>Business name<input name="biz" autocomplete="organization"></label>
@@ -100,10 +101,9 @@
 <label>Do you have text and photos ready?<select name="content"><option>Not sure</option><option>Yes, both</option><option>Some</option><option>No, I would like help</option></select></label>
 <label>When would you like it live?<input name="when" placeholder="e.g. within a month"></label>
 <label>Anything else I should know?<textarea name="more" rows="2"></textarea></label>
-<p class="note">This opens your email app with the request filled in. Nothing is sent until you press send, and this page stores nothing. <a href="privacy.html">Privacy</a>.</p>
-<p><button class="btn" type="submit">Prepare my quote request</button></p>
+<p class="note">Your request goes straight to my email. I use it only to reply and to quote. <a href="privacy.html">Privacy</a>.</p>
+<p><button class="btn" type="submit">Send quote request</button></p>
 <p id="qmsg" class="note" role="status" tabindex="-1"></p>
-<div id="qfallback" hidden><p class="note">No email app opened? Copy the request and send it to <a id="qaddr" href="#"></a>.</p><textarea id="qtext" rows="8" readonly></textarea><p><button class="btn alt" type="button" id="qcopy">Copy request</button></p></div>
 </form>
 <p class="note">Prefer to write it yourself? <a id="email" href="mailto:info@amalsolomons.com">Email Amal</a>.</p></div></section>
 <section id="toolbox"><div class="wrap"><h2>What is in the toolbox</h2>
