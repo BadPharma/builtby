@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volt &amp; Spoke: e-bike repair and conversion (concept build)</title>
+<meta name="description" content="Concept build for a fictional e-bike repair and conversion workshop, with an exploded-view blueprint and a diagnostic terminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner" role="note"><span>Concept build by Amal Solomons. Fictional business, made to show my work.</span> <a href="../../index.html#street">Back to portfolio</a></div>
+
+<header class="sheetbar">
+  <a class="mark" href="#top" aria-label="Volt and Spoke, top of page">V&amp;S</a>
+  <nav aria-label="Sheets"><a href="#top">Drawing</a><a href="#s2">Jobs</a><a href="#s3">Diagnose</a><a href="#s4">Workshop</a></nav>
+</header>
+
+<main id="main">
+<section class="exploded" id="top" aria-labelledby="h-title">
+  <div class="pin">
+    <header class="sh">
+      <p class="mono">DWG 01 / GENERAL ARRANGEMENT</p>
+      <h1 id="h-title">Volt &amp; Spoke</h1>
+      <p class="lede">We mend e-bikes and turn ordinary bikes into electric ones. We show our working, so you know what is wrong before you pay.</p>
+      <p class="cta"><a class="btn" href="#s3">Ask the terminal</a> <a class="btn ghost" href="#s2">See the jobs</a></p>
+    </header>
+    <div class="draw">
+      <svg id="bike" viewBox="-40 -30 1000 570" role="img" aria-labelledby="bt bd">
+        <title id="bt">Exploded view of a hub-motor e-bike</title>
+        <desc id="bd">Side-on technical drawing of an e-bike. Nine numbered parts separate as you scroll or move the slider. The numbers match the parts list.</desc>
+        <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1aa6c8" stroke-opacity=".18"/></pattern></defs>
+        <rect x="-40" y="-30" width="1000" height="570" fill="url(#g)"/>
+        <g class="guide"><path d="M-30 330H950M388 -20V470M420 330V500M500 -20V330M596 -20V196"/></g>
+        <g class="dim" aria-hidden="true"><path d="M210 -4V-22M690 -4V-22M210 -13H690"/><text x="450" y="-19" text-anchor="middle">WHEELBASE 1,040 (PLACEHOLDER)</text>
+          <path d="M-30 520H70M-30 514V526M70 514V526M20 514V526"/><text x="-30" y="508">0 &#160; 50 &#160; 100 mm</text></g>
+        <g class="part" id="p-frame" data-dx="0" data-dy="0">
+          <path d="M420 340L210 330M420 340L388 190M388 192L600 200M420 340L602 214M210 330L388 192M600 196L614 250"/>
+          <g class="badge" transform="translate(299 261)"><circle r="24"/><text text-anchor="middle" dy=".35em">1</text></g>
+        </g>
+        <g class="part" id="p-rwheel" data-dx="-120" data-dy="0">
+          <circle cx="210" cy="330" r="110"/><circle cx="210" cy="330" r="98" class="thin"/>
+          <circle cx="210" cy="330" r="30" class="hot"/><circle cx="210" cy="330" r="8"/>
+          <path class="thin" d="M210 330L210 232M210 330L210 428M210 330L112 330M210 330L308 330M210 330L141 261M210 330L279 399M210 330L141 399M210 330L279 261"/>
+          <g class="badge" transform="translate(210 440)"><circle r="24"/><text text-anchor="middle" dy=".35em">2</text></g>
+        </g>
+        <g class="part" id="p-battery" data-dx="0" data-dy="-100">
+          <rect x="440" y="244" width="120" height="30" rx="4" transform="rotate(8 500 259)"/>
+          <path class="thin" d="M456 259H532M520 252V266" transform="rotate(8 500 259)"/>
+          <g class="badge" transform="translate(500 259)"><circle r="24"/><text text-anchor="middle" dy=".35em">3</text></g>
+        </g>
+        <g class="part" id="p-ctrl" data-dx="0" data-dy="-70">
+          <rect x="330" y="256" width="52" height="26" rx="2"/><path class="thin" d="M338 264H374M338 274H362"/>
+          <g class="badge" transform="translate(356 270)"><circle r="24"/><text text-anchor="middle" dy=".35em">4</text></g>
+        </g>
+        <g class="part" id="p-drive" data-dx="0" data-dy="110">
+          <circle cx="420" cy="340" r="24"/><circle cx="420" cy="340" r="8"/><path d="M420 340L444 392"/>
+          <path class="thin" d="M420 316L210 322M420 364L210 338"/><rect x="436" y="390" width="26" height="8"/>
+          <g class="badge" transform="translate(420 340)"><circle r="24"/><text text-anchor="middle" dy=".35em">5</text></g>
+        </g>
+        <g class="part" id="p-fork" data-dx="120" data-dy="0">
+          <path d="M610 240L690 330M618 236L698 326"/><rect x="598" y="228" width="26" height="30" rx="3" class="thin"/>
+          <g class="badge" transform="translate(650 285)"><circle r="24"/><text text-anchor="middle" dy=".35em">6</text></g>
+        </g>
+        <g class="part" id="p-fwheel" data-dx="120" data-dy="0">
+          <circle cx="690" cy="330" r="110"/><circle cx="690" cy="330" r="98" class="thin"/><circle cx="690" cy="330" r="8"/>
+          <path class="thin" d="M690 330L690 232M690 330L690 428M690 330L592 330M690 330L788 330M690 330L621 261M690 330L759 399M690 330L621 399M690 330L759 261"/>
+          <g class="badge" transform="translate(690 440)"><circle r="24"/><text text-anchor="middle" dy=".35em">7</text></g>
+        </g>
+        <g class="part" id="p-bars" data-dx="0" data-dy="-90">
+          <path d="M596 196L588 150M562 148L626 144M626 144L640 156"/><rect x="580" y="126" width="38" height="16" rx="2" class="thin"/>
+          <g class="badge" transform="translate(600 150)"><circle r="24"/><text text-anchor="middle" dy=".35em">8</text></g>
+        </g>
+        <g class="part" id="p-saddle" data-dx="0" data-dy="-110">
+          <path d="M388 192L384 160M346 154Q392 142 436 156Q400 168 346 154Z"/>
+          <g class="badge" transform="translate(392 150)"><circle r="24"/><text text-anchor="middle" dy=".35em">9</text></g>
+        </g>
+      </svg>
+      <div class="ctl" hidden>
+        <label for="explode" class="mono">Explode</label>
+        <input id="explode" type="range" min="0" max="100" value="0" aria-describedby="explode-help">
+        <span id="explode-help" class="mono">0% apart</span>
+      </div>
+    </div>
+    <div class="side">
+    <dl class="titleblock mono">
+      <div><dt>Drawing</dt><dd>E-bike, hub motor</dd></div>
+      <div><dt>Workshop</dt><dd>Unit 0, Example Street</dd></div>
+      <div><dt>Tel</dt><dd>0000 000 0000</dd></div>
+      <div><dt>Status</dt><dd>Fictional</dd></div>
+    </dl>
+    <ol class="parts mono" id="partlist">
+      <li><b>1</b> Frame: checked for cracks and play</li>
+      <li><b>2</b> Rear wheel and hub motor: spin, noise, wiring</li>
+      <li><b>3</b> Battery: cell health, charger, case</li>
+      <li><b>4</b> Controller: faults and loose plugs</li>
+      <li><b>5</b> Chain and cranks: wear and alignment</li>
+      <li><b>6</b> Fork and brake: pads, discs, cables</li>
+      <li><b>7</b> Front wheel: true, tyre, bearings</li>
+      <li><b>8</b> Bars and display: switches, screen, throttle</li>
+      <li><b>9</b> Saddle and post: fit and clamp</li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="s2" aria-labelledby="h-sched">
+  <div class="frame">
+    <p class="mono">SHEET 02</p>
+    <h2 id="h-sched">Schedule of work</h2>
+    <table>
+      <caption class="vh">Jobs we do, with how long they usually take</caption>
+      <thead><tr><th scope="col">Job</th><th scope="col">What happens</th><th scope="col">Usually</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Health check</th><td>We test battery, motor, brakes and drivetrain, then write down what we found. You decide what to fix.</td><td>Same day</td></tr>
+        <tr><th scope="row">Repair</th><td>Brakes, gears, tyres, wiring, battery cells, display faults.</td><td>1 to 3 days</td></tr>
+        <tr><th scope="row">Conversion</th><td>We fit a hub motor, battery and controller to a bike you already own, if the frame suits it.</td><td>3 to 5 days</td></tr>
+        <tr><th scope="row">Battery rebuild</th><td>New cells in your existing case, tested under load before you collect it.</td><td>Up to a week</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="diag" id="s3" aria-labelledby="h-diag">
+  <div class="frame">
+    <p class="mono">SHEET 03</p>
+    <h2 id="h-diag">Diagnostic terminal</h2>
+    <p class="note"><strong>Price bands are illustrative.</strong> This is a fictional workshop, so there is no real quote behind them. They show how the tool would work.</p>
+    <div class="term" id="term">
+      <div class="bar mono"><span>VS-DIAG 0.1</span><span id="step">ready</span></div>
+      <pre class="screen mono" id="screen" aria-hidden="true"></pre>
+      <p class="vh" id="live" aria-live="polite"></p>
+      <form id="tf" class="tf" hidden autocomplete="off">
+        <label for="ti" class="mono" id="tl">Answer</label>
+        <div class="row"><span class="mono prompt" aria-hidden="true">&gt;</span><input id="ti" class="mono" inputmode="numeric" maxlength="1" aria-describedby="opts"><button class="btn" type="submit">Enter</button></div>
+        <div id="opts" class="opts"></div>
+      </form>
+      <button class="btn ghost" id="restart" type="button" hidden>Start again</button>
+    </div>
+    <div class="fallback" id="fallback">
+      <h3>All price bands, illustrative</h3>
+      <p>If the terminal does not load, here is everything it knows. Bike under 2 years old: bottom of each range. Over 5 years: add up to a quarter.</p>
+      <ul class="mono">
+        <li>Battery or power problem: £60 to £220</li>
+        <li>Brakes, gears and general wear: £45 to £160</li>
+        <li>Conversion to electric: £450 to £1,100</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="s4" aria-labelledby="h-shop">
+  <div class="frame">
+    <p class="mono">SHEET 04</p>
+    <h2 id="h-shop">The workshop</h2>
+    <dl class="mono">
+      <div><dt>Address</dt><dd>Unit 0, Example Street, London (placeholder)</dd></div>
+      <div><dt>Open</dt><dd>Placeholder hours: Tue to Sat, 9 to 5</dd></div>
+      <div><dt>Phone</dt><dd>0000 000 0000</dd></div>
+      <div><dt>Bring</dt><dd>The bike, the charger and the battery key</dd></div>
+    </dl>
+    <p class="small">Volt &amp; Spoke is invented for this portfolio. No real shop, prices or customers.</p>
+  </div>
+</section>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

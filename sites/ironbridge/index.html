@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ironbridge Boxing Club | Concept build</title>
+<meta name="description" content="Concept build for a fictional boxing gym: a shader backdrop, scroll-scrubbed poster type and a plain timetable.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,700..900&family=Bebas+Neue&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="banner"><span>Concept build by Amal Solomons. Fictional business, made to show my work.</span> <a href="../../index.html#street">Back to portfolio</a></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#top">Ironbridge</a>
+  <nav aria-label="Main"><a href="#times">Timetable</a><a href="#join">Joining</a><a href="#visit">Visit</a></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <h1 aria-label="Ironbridge Boxing Club">
+    <span class="w w1" aria-hidden="true">Iron</span>
+    <span class="w w2" aria-hidden="true">Bridge</span>
+    <span class="w w3" aria-hidden="true">Boxing Club</span>
+  </h1>
+  <p class="lead">A small, serious boxing gym under a railway arch. Beginners on Monday, sparring on Thursday, nobody shouted at for turning up.</p>
+  <a class="btn" href="#join">Book a free first session</a>
+</section>
+
+<section class="manifesto" id="manifesto" aria-label="How we train">
+  <div class="pin">
+    <p class="line" data-n="01"><span class="big">Hit</span><span class="small">Pads and bags from the first night. Technique before power.</span></p>
+    <p class="line" data-n="02"><span class="big">Move</span><span class="small">Footwork and rope work. You will be tired by minute four.</span></p>
+    <p class="line" data-n="03"><span class="big">Breathe</span><span class="small">Rounds of three minutes with a one minute rest. The clock is honest.</span></p>
+    <p class="line" data-n="04"><span class="big">Return</span><span class="small">Come back Thursday. That is the whole trick.</span></p>
+  </div>
+</section>
+
+<section class="times" id="times">
+  <h2><span>Time</span><span>table</span></h2>
+  <table>
+    <caption>Weekly classes. Times are placeholders for this concept.</caption>
+    <thead><tr><th scope="col">Day</th><th scope="col">Class</th><th scope="col">Time</th><th scope="col">Level</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Monday</th><td>Fundamentals</td><td>18:30 to 19:30</td><td>Beginners</td></tr>
+      <tr><th scope="row">Tuesday</th><td>Pads and bag work</td><td>19:00 to 20:00</td><td>All</td></tr>
+      <tr><th scope="row">Thursday</th><td>Technical sparring</td><td>19:00 to 20:30</td><td>Experienced</td></tr>
+      <tr><th scope="row">Saturday</th><td>Fitness rounds</td><td>10:00 to 11:00</td><td>All</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="join" id="join">
+  <h2><span>Join</span><span>in</span></h2>
+  <div class="tiers">
+    <div><h3>Free first session</h3><p>Wraps lent, no kit needed. Tell us if you have an injury.</p></div>
+    <div><h3>Monthly</h3><p>Illustrative price: £00 a month, any class. Cancel with a month's notice.</p></div>
+    <div><h3>Pay as you go</h3><p>Illustrative price: £0 a class. Pay at the door.</p></div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <h2><span>Find</span><span>us</span></h2>
+  <address>Arch 0, Example Street, London<br>Call 0000 000 0000<br>hello@example.invalid</address>
+  <p class="note">This is a fictional gym. Nothing on this page can be booked.</p>
+</section>
+</main>
+
+<footer><p>Concept build by Amal Solomons. Backdrop made with Three.js, type motion with GSAP.</p></footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

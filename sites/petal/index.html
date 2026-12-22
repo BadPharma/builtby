@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petal &amp; Pine, independent florist (concept build)</title>
+<meta name="description" content="Concept build: a hand-drawn website for a fictional independent florist, with a bouquet builder that writes your order message.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght@0,400;0,600;0,800;1,400&amp;family=Figtree:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/petal.css">
+</head>
+<body>
+<script>document.documentElement.className="js"</script>
+<div class="banner" role="region" aria-label="Concept build notice">
+  <p>Concept build by Amal Solomons. Fictional business, made to show my work.</p>
+  <a href="../../index.html#street">Back to portfolio</a>
+</div>
+
+<svg class="spine" aria-hidden="true" viewBox="0 0 60 1000" preserveAspectRatio="none" data-spine>
+  <path class="draw" pathLength="1" d="M30 0 C 6 80, 54 140, 30 220 S 6 360, 30 440 S 54 580, 30 660 S 6 800, 30 880 S 40 960, 30 1000"/>
+  <path class="draw" pathLength="1" d="M30 220 C 44 205, 56 208, 58 196 M30 440 C 16 425, 4 428, 2 416 M30 660 C 44 645, 56 648, 58 636 M30 880 C 16 865, 4 868, 2 856"/>
+</svg>
+
+<header class="mast">
+  <a class="logo" href="#top" id="top">Petal <span>&amp;</span> Pine</a>
+  <nav aria-label="Main"><a href="#this-week">This week</a><a href="#build">Build a bouquet</a><a href="#visit">Visit</a></nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-copy">
+    <h1 id="h1">Flowers, tied by hand, <em>the morning you want them.</em></h1>
+    <p>An independent florist for one small high street. Pick your stems, see the bouquet take shape, and send us the message it writes for you.</p>
+    <a class="btn" href="#build">Build a bouquet</a>
+  </div>
+  <svg class="bloom" data-scrub viewBox="0 0 600 700" role="img" aria-label="Line drawing of a lilac flower on a long stem with two leaves">
+    <g fill="none" stroke="#1D2B64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path class="draw" pathLength="1" d="M300 310 C 290 420, 330 520, 296 680"/>
+      <path class="draw" data-fill="#BFE0A4" pathLength="1" d="M304 520 C 380 500, 440 440, 470 380 C 410 380, 330 420, 304 520 Z"/>
+      <path class="draw" data-fill="#BFE0A4" pathLength="1" d="M298 580 C 220 570, 150 520, 120 460 C 190 450, 270 490, 298 580 Z"/>
+      <g transform="translate(300 230)">
+        <ellipse class="draw" data-fill="#B8A4EE" pathLength="1" cx="0" cy="-78" rx="34" ry="74" transform="rotate(0)"/>
+        <ellipse class="draw" data-fill="#B8A4EE" pathLength="1" cx="0" cy="-78" rx="34" ry="74" transform="rotate(45)"/>
+        <ellipse class="draw" data-fill="#B8A4EE" pathLength="1" cx="0" cy="-78" rx="34" ry="74" transform="rotate(90)"/>
+        <ellipse class="draw" data-fill="#B8A4EE" pathLength="1" cx="0" cy="-78" rx="34" ry="74" transform="rotate(135)"/>
+        <ellipse class="draw" data-fill="#B8A4EE" pathLength="1" cx="0" cy="-78" rx="34" ry="74" transform="rotate(180)"/>
+        <ellipse class="draw" data-fill="#B8A4EE" pathLength="1" cx="0" cy="-78" rx="34" ry="74" transform="rotate(225)"/>
+        <ellipse class="draw" data-fill="#B8A4EE" pathLength="1" cx="0" cy="-78" rx="34" ry="74" transform="rotate(270)"/>
+        <ellipse class="draw" data-fill="#B8A4EE" pathLength="1" cx="0" cy="-78" rx="34" ry="74" transform="rotate(315)"/>
+        <ellipse class="draw" data-fill="#F7F9FC" pathLength="1" cx="0" cy="-40" rx="18" ry="40" transform="rotate(22)"/>
+        <ellipse class="draw" data-fill="#F7F9FC" pathLength="1" cx="0" cy="-40" rx="18" ry="40" transform="rotate(112)"/>
+        <ellipse class="draw" data-fill="#F7F9FC" pathLength="1" cx="0" cy="-40" rx="18" ry="40" transform="rotate(202)"/>
+        <ellipse class="draw" data-fill="#F7F9FC" pathLength="1" cx="0" cy="-40" rx="18" ry="40" transform="rotate(292)"/>
+        <circle class="draw" data-fill="#BFE0A4" pathLength="1" cx="0" cy="0" r="16"/>
+      </g>
+    </g>
+  </svg>
+</section>
+
+<section class="week" id="this-week" aria-labelledby="h-week">
+  <h2 id="h-week">On the bench this week</h2>
+  <p class="lede">Five stems we tie most often. Prices are per stem. This is a concept build, so availability and prices are invented for the demo.</p>
+  <ul class="plates" id="plates">
+    <li class="plate"><span class="n">1</span><h3>Daisy</h3><p>Plain, bright, forgiving. Lasts well in a jug.</p><p class="price">£1.50 a stem</p></li>
+    <li class="plate"><span class="n">2</span><h3>Tulip</h3><p>Keeps growing in the vase, so give it room.</p><p class="price">£2.20 a stem</p></li>
+    <li class="plate"><span class="n">3</span><h3>Ranunculus</h3><p>Layers of paper-thin petals. The showy one.</p><p class="price">£3.50 a stem</p></li>
+    <li class="plate"><span class="n">4</span><h3>Lavender</h3><p>Upright spikes that dry well and smell of summer.</p><p class="price">£2.00 a stem</p></li>
+    <li class="plate"><span class="n">5</span><h3>Eucalyptus</h3><p>Silver-green filler that makes the flowers stand out.</p><p class="price">£1.80 a stem</p></li>
+  </ul>
+</section>
+
+<section class="build" id="build" aria-labelledby="h-build">
+  <h2 id="h-build">Build a bouquet</h2>
+  <p class="lede">Add at least five stems. The drawing grows as you choose. When you are happy, copy the message and send it to the shop.</p>
+  <div class="builder">
+    <form class="stems" id="form" onsubmit="return false">
+      <fieldset>
+        <legend>Stems</legend>
+        <noscript><p>The builder needs JavaScript. Call or visit the shop to order.</p></noscript><ul id="stem-list"></ul>
+      </fieldset>
+      <fieldset class="opts">
+        <legend>Wrapping and handover</legend>
+        <label class="chk"><input type="checkbox" id="wrap" checked> Kraft paper wrap (£4.00)</label>
+        <div class="radios">
+          <label><input type="radio" name="how" value="collect" checked> Collect from the shop (free)</label>
+          <label><input type="radio" name="how" value="deliver"> Local delivery (£5.00)</label>
+        </div>
+        <label class="fld">Date wanted <input type="date" id="when"></label>
+        <label class="fld">Your name <input type="text" id="who" autocomplete="name" placeholder="Optional"></label>
+      </fieldset>
+    </form>
+    <div class="view">
+      <svg id="preview" viewBox="0 0 300 380" role="img" aria-label="Your bouquet is empty. Add stems to start."></svg>
+      <p class="total" aria-live="polite"><span id="count">0 stems</span> <strong id="total">£0.00</strong></p>
+      <button class="btn" type="button" id="make" disabled>Write my order message</button>
+      <p class="hint" id="hint">Add at least 5 stems to continue.</p>
+      <div class="msg" id="msgbox" hidden>
+        <label for="msg">Your message</label>
+        <textarea id="msg" rows="11" readonly></textarea>
+        <button class="btn alt" type="button" id="copy">Copy message</button>
+        <p class="hint" id="copied" role="status"></p>
+        <p class="hint">Concept build: nothing is sent from this page. In a real shop, you would paste this into email or a text.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="h-visit">
+  <h2 id="h-visit">Visit the shop</h2>
+  <dl>
+    <div><dt>Where</dt><dd>1 Example Street, Exampletown (placeholder address)</dd></div>
+    <div><dt>Open</dt><dd>Tuesday to Saturday, 9am to 5pm (placeholder hours)</dd></div>
+    <div><dt>Phone</dt><dd>0000 000 0000</dd></div>
+    <div><dt>Orders</dt><dd>Bouquets need a day's notice. Same-day orders are by phone.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer><p>Petal &amp; Pine is a fictional business. Drawings are made in code, with no stock photos. Libraries: anime.js, Vanilla-Tilt (both MIT).</p></footer>
+
+<script src="vendor/anime.min.js"></script>
+<script src="vendor/vanilla-tilt.min.js"></script>
+<script src="js/petal.js"></script>
+</body>
+</html>
