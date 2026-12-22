@@ -71,3 +71,5 @@ footer{padding:2rem 0 3rem;border-top:2px solid var(--ink);font-size:.95rem}
 .price b em{font:italic 400 .9rem Newsreader,Georgia,serif;margin-right:.25rem}
 nav a{display:inline-block;padding:.6rem 0}
 footer .wrap{line-height:1.6}
+footer .fl{display:inline-block;padding:.7rem 0;min-height:44px}
+.legal{max-width:40rem;padding-top:3rem;padding-bottom:3rem}.legal h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 1rem}.legal h2{font-size:1.5rem;margin:2rem 0 .5rem}.legal p,.legal li{margin:0 0 .8rem}
