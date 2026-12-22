@@ -110,7 +110,7 @@ dd{margin:0}
 }
 @media(max-width:859px),(hover:none){.peek{display:none}}
 
-/* archive grid (GSAP Flip) */
+/* archive grid */
 .filters{display:flex;flex-wrap:wrap;gap:.5rem}
 .filters[hidden]{display:none}
 .js .filters{display:flex}
