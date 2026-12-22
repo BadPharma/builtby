@@ -7,7 +7,7 @@ if(!reduce&&gsap&&ScrollTrigger&&SplitText){
   gsap.registerPlugin(ScrollTrigger,SplitText);
   // hero words slide apart as you leave the hero
   gsap.to('.w1',{xPercent:-12,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.w2',{xPercent:10,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.w2',{xPercent:3,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.w3',{xPercent:-6,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   // each manifesto word is built letter by letter, scrubbed by scroll
   document.querySelectorAll('.big').forEach(el=>{

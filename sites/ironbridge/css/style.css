@@ -20,11 +20,11 @@ h1,h2,h3{font-family:"Alfa Slab One",Rockwell,"Arial Black",Georgia,serif;font-w
 .mark{display:inline-flex;align-items:center;min-height:44px;font-family:"Alfa Slab One",Rockwell,"Arial Black",Georgia,serif;font-weight:400;text-transform:uppercase;text-decoration:none;font-size:1.25rem}
 nav{display:flex;flex-wrap:wrap;gap:0 .25rem}nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .6rem;text-decoration:none;border-bottom:2px solid var(--steel)}
 nav a:hover{border-color:var(--ember)}
-.hero{min-height:calc(100svh - 6rem);padding:2rem clamp(1rem,4vw,3rem) 4rem;display:flex;flex-direction:column;justify-content:center}
+.hero{overflow-x:clip;min-height:calc(100svh - 6rem);padding:2rem clamp(1rem,4vw,3rem) 4rem;display:flex;flex-direction:column;justify-content:center}
 .hero h1{display:flex;flex-direction:column;margin-bottom:2rem}
 .w{display:block;white-space:nowrap}
 .w1{font-size:clamp(3.5rem,24vw,22rem);color:var(--bone)}
-.w2{font-size:clamp(2.5rem,17vw,16rem);color:transparent;-webkit-text-stroke:2px var(--bone);margin-top:-.04em}
+.w2{font-size:clamp(2.5rem,15vw,16rem);color:transparent;-webkit-text-stroke:2px var(--bone);margin-top:-.04em}
 .w3{font-size:clamp(1.4rem,7vw,7rem);color:var(--ember);margin-top:.1em}
 .lead{max-width:34rem;margin:0 0 1.5rem;font-size:1.25rem}
 .btn{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start;background:var(--bone);color:var(--ink);padding:.9rem 1.5rem;font-weight:600;text-decoration:none;border:2px solid var(--bone)}
@@ -66,8 +66,8 @@ caption{text-align:left;padding-bottom:1rem;font-size:.95rem}
 .tt .s b{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;font-size:1.2rem}
 .bk{min-height:44px;padding:0 .9rem;background:transparent;border:2px solid var(--ember);cursor:pointer;font-weight:600;color:var(--bone)}
 .bk:hover{background:var(--ember);color:var(--ink)}
-.tt tr.on td{background:rgba(238,113,86,.28)}
-.tt tr.nxt td{background:rgba(237,230,216,.12)}
+.tt tr.on{background:rgba(238,113,86,.28)}
+.tt tr.nxt{background:rgba(237,230,216,.12)}
 .tt tr.on .t::after,.tt tr.nxt .t::after{display:block;font:600 .75rem Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ember)}
 .tt tr.on .t::after{content:"On now"}.tt tr.nxt .t::after{content:"Next up"}
 .done{max-width:60rem;margin:1rem 0 0;font-weight:600}.done:empty{display:none}
