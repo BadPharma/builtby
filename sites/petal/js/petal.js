@@ -7,7 +7,7 @@ var STEMS=[
  {id:"ranunculus",name:"Ranunculus",price:3.5,note:"layered, peach"},
  {id:"lavender",name:"Lavender",price:2,note:"upright spikes"},
  {id:"eucalyptus",name:"Eucalyptus",price:1.8,note:"silver-green filler"}];
-var WRAP=4,DELIVER=5,MIN=5,MAX=20;
+var MIN=5;
 function el(t,a,h){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)e.setAttribute(k,a[k]);if(h)e.innerHTML=h;return e}
 function P(d,f){return '<path class="d" pathLength="1" d="'+d+'" fill="'+(f||"none")+'"/>'}
 function E(cx,cy,rx,ry,rot,f){return '<ellipse class="d" pathLength="1" cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" transform="rotate('+rot+' 0 0)"/>'}
@@ -42,47 +42,73 @@ if(document.documentElement.classList.contains("js")){
  if(!reduce&&window.anime){var hb=document.querySelector(".hero .bloom"),o={t:0};anime({targets:o,t:1,duration:2600,easing:"easeInOutSine",delay:300,update:function(){var vh=innerHeight;setP(hb,Math.max(o.t,clamp((vh*.92-hb.getBoundingClientRect().top)/(hb.getBoundingClientRect().height*.85+vh*.1))))}})}
  if(window.VanillaTilt&&!reduce&&!matchMedia("(pointer: coarse)").matches)VanillaTilt.init(document.querySelectorAll(".plate"),{max:6,speed:400,glare:true,"max-glare":.25,scale:1.02});
 }
-// ---- bouquet builder
+// ---- bouquet builder (counts in ones or tens, up to 100; prices in whole pence via price.js)
+var PR=window.PetalPrice,CAP=PR.CAP,WRAP=PR.WRAP,DELIVER=PR.DELIVER,DENSE_FROM=20;
 var counts={},order=[],list=document.getElementById("stem-list"),prev=document.getElementById("preview");
+var STEPS=[-10,-1,1,10];
+function lbl(s,d){var a=Math.abs(d);return(d>0?"Add ":"Remove ")+(a===1?"one":a)+" "+s.name+" stem"+(a===1?"":"s")}
 STEMS.forEach(function(s){counts[s.id]=0;var li=document.createElement("li");
- li.innerHTML='<span class="ic"></span><span class="nm">'+s.name+'<small>£'+s.price.toFixed(2)+' each, '+s.note+'</small></span><span class="step"><button type="button" aria-label="Remove one '+s.name+'">&minus;</button><output id="c-'+s.id+'" aria-label="'+s.name+' count">0</output><button type="button" aria-label="Add one '+s.name+'">+</button></span>';
- li.querySelector(".ic").appendChild(bloomSVG(s.id,"3rem"));
- var b=li.querySelectorAll("button");b[0].onclick=function(){change(s.id,-1)};b[1].onclick=function(){change(s.id,1)};list.appendChild(li)});
-function total(){return order.reduce(function(t,id){return t+byId(id).price},0)}
+ var bt=function(d){return '<button type="button" data-id="'+s.id+'" data-d="'+d+'" aria-label="'+lbl(s,d)+'">'+(d>0?"+":"&minus;")+Math.abs(d)+'</button>'};
+ li.innerHTML='<span class="ic"></span><span class="nm">'+s.name+'<small>£'+s.price.toFixed(2)+' each, '+s.note+'</small></span><span class="step" role="group" aria-label="'+s.name+' quantity">'+bt(-10)+bt(-1)+'<output id="c-'+s.id+'" tabindex="-1" aria-label="'+s.name+' count">0</output>'+bt(1)+bt(10)+'</span>';
+ li.querySelector(".ic").appendChild(bloomSVG(s.id,"3rem"));list.appendChild(li)});
 function byId(id){return STEMS.filter(function(s){return s.id===id})[0]}
-function change(id,d){if(d>0){if(order.length>=MAX){hint.textContent="That is the most we can tie in one bouquet ("+MAX+" stems).";return}order.push(id);counts[id]++}
- else{var i=order.lastIndexOf(id);if(i<0)return;order.splice(i,1);counts[id]--}
- render(d>0)}
-var hint=document.getElementById("hint"),make=document.getElementById("make"),opt=function(){return{wrap:document.getElementById("wrap").checked,deliver:document.querySelector('input[name=how]:checked').value==="deliver"}};
-function money(n){return "£"+n.toFixed(2)}
-function grand(){var o=opt();return total()+(order.length&&o.wrap?WRAP:0)+(order.length&&o.deliver?DELIVER:0)}
-function render(animateLast){
- STEMS.forEach(function(s){document.getElementById("c-"+s.id).textContent=counts[s.id]});
- var n=order.length;document.getElementById("count").textContent=n+(n===1?" stem":" stems");
- document.getElementById("total").textContent=money(grand());
- make.disabled=n<MIN;hint.textContent=n<MIN?"Add at least "+MIN+" stems to continue.":"Ready. Wrapping and delivery are included in the total.";
- prev.setAttribute("aria-label",n?"Your bouquet: "+STEMS.map(function(s){return counts[s.id]?counts[s.id]+" "+s.name:""}).filter(Boolean).join(", "):"Your bouquet is empty. Add stems to start.");
- var h='<g fill="none" stroke="'+INK+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+var hint=document.getElementById("hint"),make=document.getElementById("make"),live=document.getElementById("live"),opt=function(){return{wrap:document.getElementById("wrap").checked,deliver:document.querySelector('input[name=how]:checked').value==="deliver"}};
+function money(p){return PR.fmt(p)}
+function grand(){var o=opt(),n=order.length;return PR.stemsPence(counts)+(n&&o.wrap?WRAP:0)+(n&&o.deliver?DELIVER:0)}
+function change(id,d){var c=PR.apply(counts,id,d);if(c===counts[id])return;
+ if(d>0)for(var i=0;i<d;i++)order.push(id);else{var k=-d;for(i=order.length-1;i>=0&&k;i--)if(order[i]===id){order.splice(i,1);k--}}
+ counts[id]=c;render(d>0?d:0);
+ var n=order.length;live.textContent=c+" "+byId(id).name+", "+n+" stems in total, "+money(grand())+(n>=CAP?". Bouquet is full.":"")}
+list.addEventListener("click",function(e){var b=e.target.closest("button[data-id]");if(!b)return;change(b.dataset.id,+b.dataset.d);
+ if(b.disabled)document.getElementById("c-"+b.dataset.id).focus()});
+document.getElementById("clear").onclick=function(){STEMS.forEach(function(s){counts[s.id]=0});order.length=0;render(0);live.textContent="Bouquet cleared, 0 stems"};
+// dense bouquet: one shared bloom per type in <defs>, <use> per head, drawn far-to-near so heads overlap without hiding each other
+function drawDense(n,k){
+ var used={};order.forEach(function(id){used[id]=1});
+ var h='<defs>'+STEMS.filter(function(s){return used[s.id]}).map(function(s){return'<g id="pb-'+s.id+'">'+BLOOM[s.id]()+'</g>'}).join("")+'</defs><g fill="none" stroke="'+INK+'" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">';
+ var spread=1.7+Math.min(.5,(n-DENSE_FROM)/160),sc=Math.max(.42,1-(n-DENSE_FROM)*.0065),hs=[];
+ order.forEach(function(id,i){var a=(((i+1)*.618)%1-.5)*spread,L=120+((i*7)%11)*11,x=Math.max(24,Math.min(276,150+Math.sin(a)*L)),y=340-Math.cos(a)*L;hs.push({id:id,i:i,a:a,L:L,x:x,y:y})});
+ hs.sort(function(p,q){return q.L-p.L});
+ hs.forEach(function(p){h+='<g'+(p.i>=n-k?' class="nw"':'')+'><path d="M150 340 Q'+(150+Math.sin(p.a)*p.L*.25).toFixed(1)+' '+(340-p.L*.5).toFixed(1)+' '+p.x.toFixed(1)+' '+p.y.toFixed(1)+'"/><use href="#pb-'+p.id+'" transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+(p.a*40).toFixed(1)+') scale('+sc.toFixed(2)+')"/></g>'});
+ return h}
+function drawSparse(n){var h='<g fill="none" stroke="'+INK+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
  order.forEach(function(id,i){var a=(((i+1)*.618)%1-.5)*1.7,L=170+((i*3)%5)*22,x=150+Math.sin(a)*L,y=340-Math.cos(a)*L,cx=150+Math.sin(a)*L*.25,cy=340-L*.5;
   h+='<g class="st" data-i="'+i+'"><path class="d" pathLength="1" d="M150 340 Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+'"/><g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(a*40).toFixed(1)+') scale('+(n>12?.9:1.1)+')">'+BLOOM[id]()+'</g></g>'});
- if(n){var w=opt().wrap;h+='<path d="M120 330 L180 330 L196 372 L104 372 Z" fill="'+(w?"#E8DCC3":PAP)+'"/><path d="M104 372 L196 372" />'+(w?'':'')+'<path d="M118 344 Q150 352 182 344" stroke="'+LIL+'" stroke-width="5"/>'}
+ return h}
+function render(k){
+ STEMS.forEach(function(s){document.getElementById("c-"+s.id).textContent=counts[s.id]});
+ var n=order.length;
+ document.getElementById("count").textContent=n+" of "+CAP+" stems";
+ var bar=document.getElementById("bar");bar.setAttribute("aria-valuenow",n);bar.setAttribute("aria-valuetext",n+" of "+CAP+" stems");document.getElementById("barfill").style.width=n+"%";
+ document.getElementById("full").hidden=n<CAP;
+ list.querySelectorAll("button[data-id]").forEach(function(b){var d=+b.dataset.d;b.disabled=d>0?n+d>CAP:counts[b.dataset.id]<-d});
+ document.getElementById("clear").disabled=!n;
+ document.getElementById("total").textContent=money(grand());
+ document.getElementById("caption").textContent=n?"Showing all "+n+" stem"+(n===1?"":"s"):"Your bouquet is empty.";
+ make.disabled=n<MIN;hint.textContent=n<MIN?"Add at least "+MIN+" stems to continue.":"Ready. Wrapping and delivery are included in the total. Prices are illustrative.";
+ prev.setAttribute("aria-label",n?"Your bouquet: "+STEMS.map(function(s){return counts[s.id]?counts[s.id]+" "+s.name:""}).filter(Boolean).join(", "):"Your bouquet is empty. Add stems to start.");
+ var h=n>DENSE_FROM?drawDense(n,k):drawSparse(n);
+ if(n){var w=opt().wrap;h+='<path d="M120 330 L180 330 L196 372 L104 372 Z" fill="'+(w?"#E8DCC3":PAP)+'"/><path d="M104 372 L196 372" /><path d="M118 344 Q150 352 182 344" stroke="'+LIL+'" stroke-width="5"/>'}
  prev.innerHTML=h+"</g>";
- if(animateLast&&!reduce&&window.anime){var g=prev.querySelector('.st[data-i="'+(n-1)+'"]');if(g){var ps=g.querySelectorAll(".d");ps.forEach(function(p){p.style.strokeDasharray=1;p.style.strokeDashoffset=1});anime({targets:ps,strokeDashoffset:[1,0],duration:700,delay:anime.stagger(30),easing:"easeInOutSine"})}}
+ if(k&&!reduce&&window.anime){
+  if(n>DENSE_FROM){var g=prev.querySelectorAll(".nw");if(g.length)anime({targets:g,opacity:[0,1],duration:450,easing:"easeOutQuad"})}
+  else{var ps=[].slice.call(prev.querySelectorAll(".st")).filter(function(x){return +x.dataset.i>=n-k}).reduce(function(a,x){return a.concat([].slice.call(x.querySelectorAll(".d")))},[]);
+   ps.forEach(function(p){p.style.strokeDasharray=1;p.style.strokeDashoffset=1});if(ps.length)anime({targets:ps,strokeDashoffset:[1,0],duration:700,delay:anime.stagger(30),easing:"easeInOutSine"})}}
  document.getElementById("msgbox").hidden=true}
-document.getElementById("form").addEventListener("change",function(e){if(e.target.matches("#wrap,[name=how]"))render(false)});
+document.getElementById("form").addEventListener("change",function(e){if(e.target.matches("#wrap,[name=how]"))render(0)});
 make.onclick=function(){
  var o=opt(),w=document.getElementById("when").value,who=document.getElementById("who").value.trim(),L=["Hello Petal & Pine,","","I would like to order a hand-tied bouquet:"];
- STEMS.forEach(function(s){if(counts[s.id])L.push("- "+counts[s.id]+" x "+s.name+" ("+money(s.price)+" each)")});
+ L.push(STEMS.filter(function(s){return counts[s.id]}).map(function(s){return counts[s.id]+" x "+s.name}).join(", ")+"; "+order.length+" stems");
  L.push("Wrapping: "+(o.wrap?"kraft paper ("+money(WRAP)+")":"none"));
  L.push("Handover: "+(o.deliver?"local delivery ("+money(DELIVER)+")":"I will collect"));
  if(w)L.push("Date wanted: "+new Date(w+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}));
- L.push("Total: "+money(grand())+" ("+order.length+" stems)","","Please confirm availability and the final price."+(who?"\n\nThanks,\n"+who:""));
+ L.push("Total: "+money(grand())+" (illustrative price)","","Please confirm availability and the final price."+(who?"\n\nThanks,\n"+who:""));
  var m=document.getElementById("msg");m.value=L.join("\n");var b=document.getElementById("msgbox");b.hidden=false;
  if(!reduce&&window.anime)anime({targets:b,opacity:[0,1],translateY:[12,0],duration:500,easing:"easeOutQuad"});
  m.focus({preventScroll:true});b.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})};
 document.getElementById("copy").onclick=function(){var m=document.getElementById("msg"),c=document.getElementById("copied");
  function ok(){c.textContent="Copied. Paste it into an email or text."}function no(){m.focus();m.select();m.setSelectionRange(0,99999);var d=false;try{d=document.execCommand("copy")}catch(e){}c.textContent=d?"Copied. Paste it into an email or text.":"Press and hold the selected text, then choose Copy."}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(m.value).then(ok,no);else no()};
-render(false);
+render(0);
 var dt=document.getElementById("when");dt.min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 })();
