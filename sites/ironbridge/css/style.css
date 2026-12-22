@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 :root{--blood:#3A0D12;--ox:#7A1B22;--steel:#2F4A66;--bone:#EDE6D8;--ink:#140A0C;--ember:#ee7156;--bar:2.25rem}
 *{box-sizing:border-box}
 html{scroll-padding-top:5rem;overflow-x:clip}
@@ -39,11 +40,67 @@ nav a:hover{border-color:var(--ember)}
 h2{font-size:clamp(2.6rem,11vw,10rem);display:flex;flex-wrap:wrap;column-gap:.2em;margin-bottom:2rem}
 h2 span:last-child{color:transparent;-webkit-text-stroke:2px var(--ember)}
 .times{background:linear-gradient(rgba(47,74,102,.55),rgba(47,74,102,.55))}
-table{width:100%;border-collapse:collapse;max-width:60rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.status{max-width:60rem;min-height:1.6em;margin:0 0 1rem;font-weight:600;color:var(--bone)}
+.status:empty{min-height:0;margin:0}
+.chips,.days{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem;max-width:60rem}
+.chips button,.days button{min-height:44px;min-width:44px;padding:0 1rem;background:rgba(20,10,12,.55);border:2px solid var(--bone);cursor:pointer;font-weight:600}
+.chips button[aria-pressed=true],.days button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.days{display:none}.days.off{opacity:.5}
+.tt{width:100%;max-width:60rem;border-collapse:collapse}
 caption{text-align:left;padding-bottom:1rem;font-size:.95rem}
-th,td{text-align:left;padding:.9rem .75rem;border-bottom:1px solid rgba(237,230,216,.35)}
-thead th{font-size:.9rem;border-bottom:2px solid var(--bone)}
-@media(max-width:600px){th,td{padding:.6rem .35rem;font-size:.95rem}}
+.tt th,.tt td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid rgba(237,230,216,.35);vertical-align:middle}
+.tt thead th{font-size:.9rem;border-bottom:2px solid var(--bone)}
+.tt .dayrow th{font-family:"Alfa Slab One",Rockwell,"Arial Black",Georgia,serif;font-weight:400;text-transform:uppercase;font-size:1.6rem;padding:1.5rem .75rem .4rem;color:var(--ember);border-bottom:2px solid var(--ember)}
+.today .dayrow th::after{content:"Today";font:600 .8rem Barlow,sans-serif;background:var(--ember);color:var(--ink);padding:.15rem .5rem;margin-left:.75rem;vertical-align:middle;text-transform:uppercase;letter-spacing:.05em}
+.tt .t{font-family:"Alfa Slab One",Rockwell,"Arial Black",Georgia,serif;white-space:nowrap}
+.tt .to{font-family:Barlow,sans-serif;opacity:1;font-size:.9rem;margin-left:.4em}.tt .to::before{content:"- "}
+.tt summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem;font-weight:600;list-style:none}
+.tt summary::-webkit-details-marker{display:none}
+.tt summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--ember)}
+.tt details[open] summary::after{content:"\2212"}
+.tt details p{margin:.25rem 0 .5rem;font-size:.95rem;max-width:30rem}
+.tag{display:inline-block;padding:.1rem .5rem;border:1px solid var(--bone);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.tt .s b{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;font-size:1.2rem}
+.bk{min-height:44px;padding:0 .9rem;background:transparent;border:2px solid var(--ember);cursor:pointer;font-weight:600;color:var(--bone)}
+.bk:hover{background:var(--ember);color:var(--ink)}
+.tt tr.on td{background:rgba(238,113,86,.28)}
+.tt tr.nxt td{background:rgba(237,230,216,.12)}
+.tt tr.on .t::after,.tt tr.nxt .t::after{display:block;font:600 .75rem Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ember)}
+.tt tr.on .t::after{content:"On now"}.tt tr.nxt .t::after{content:"Next up"}
+.done{max-width:60rem;margin:1rem 0 0;font-weight:600}.done:empty{display:none}
+#book{background:var(--blood);color:var(--bone);border:3px solid var(--bone);padding:1.5rem;width:min(30rem,calc(100vw - 2rem))}
+#book::backdrop{background:rgba(20,10,12,.8)}
+#book form{display:grid;gap:1rem}#book h3{font-size:1.8rem}
+#book label{display:grid;gap:.3rem;font-weight:600}
+#book input,#book select{min-height:44px;font:inherit;padding:.4rem .6rem;background:var(--bone);color:var(--ink);border:2px solid var(--bone)}
+#book .cn{margin:0;font-size:.95rem}
+#book .row{display:flex;flex-wrap:wrap;gap:.5rem}
+#book .btn{cursor:pointer;font:600 1rem Barlow,sans-serif;align-self:auto}
+#book .ghost{background:transparent;color:var(--bone)}
+@media(max-width:700px){
+.days{display:flex}.days button{flex:1;padding:0}
+.tt,.tt caption,.tt tbody,.tt tr,.tt th,.tt td{display:block}
+.tt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tt tr[data-start]{display:grid;grid-template-columns:auto auto 1fr;gap:0 .75rem;align-items:center;padding:.6rem .6rem;border-bottom:1px solid rgba(237,230,216,.35)}
+.tt tr[data-start] td{border:0;padding:.1rem 0}
+.tt .t{grid-column:1/-1}.tt .c{grid-column:1/-1}.tt .a{grid-column:1/-1;padding-top:.4rem!important}
+.tt .s::after{content:" left";font-size:.9rem}.tt .s{white-space:nowrap}
+.bk{width:100%}
+.tt .dayrow th{padding:.5rem 0}
+}
+.news{position:relative;z-index:1;display:flex;align-items:center;background:var(--bone);color:var(--ink);border-top:4px solid var(--ember)}
+.pp{flex:none;min-height:44px;min-width:5.5rem;margin:.25rem .5rem;background:var(--ink);color:var(--bone);border:2px solid var(--ink);cursor:pointer;font-weight:600;z-index:1}
+.pp:focus-visible{outline-color:var(--ox)}
+.tick{display:flex;overflow:hidden;flex:1;min-width:0}
+.trk{display:flex;flex:none;min-width:100%;margin:0;padding:0;list-style:none;animation:tick 45s linear infinite;align-items:center}
+.trk li{flex:none;padding:.9rem 2.5rem .9rem 0;font-weight:600;white-space:nowrap}
+.trk li::before{content:"\25A0";color:var(--ox);margin-right:.75rem;font-size:.7rem;vertical-align:middle}
+.tick:hover .trk,.news:focus-within .trk,.news.paused .trk{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.trk{flex:1 1 0;flex-wrap:wrap;animation:none!important;min-width:0}.trk li{white-space:normal;padding:.5rem 1.5rem .5rem 0}.cp,.pp{display:none!important}.tick{padding:.5rem 1rem}}
 .tiers{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));max-width:70rem}
 .tiers div{padding:1.5rem;border:2px solid var(--bone);margin:0 -2px -2px 0;background:rgba(20,10,12,.45)}
 .tiers h3{font-size:1.5rem;line-height:1.1;margin-bottom:.75rem}
