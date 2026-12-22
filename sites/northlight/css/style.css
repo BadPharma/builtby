@@ -1,4 +1,4 @@
-:root{--paper:#F5F4F0;--greige:#DDD9D0;--stone:#66625A;--ink:#15171C;--blue:#17307A;--pad:clamp(1rem,3.2vw,3rem)}
+:root{--paper:#F5F4F0;--greige:#DDD9D0;--stone:#5F5B54;--ink:#15171C;--blue:#17307A;--pad:clamp(1rem,3.2vw,3rem)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 "Schibsted Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
