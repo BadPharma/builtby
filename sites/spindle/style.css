@@ -19,7 +19,7 @@ nav a{color:var(--paper);margin-left:1.25rem;font-size:.95rem}
 .hero h1{margin:0;padding:1rem;font-size:clamp(4.2rem,17vw,15rem);line-height:.86;border-right:var(--b);color:var(--blue)}
 .hero h1 span{display:block}
 .hero h1 .l2{color:var(--ink);-webkit-text-stroke:0;margin-left:.4em}
-.hero h1 .l3{color:var(--pink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.hero h1 .l3{color:#e0236f;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
 .hero-side{display:flex;flex-direction:column;justify-content:flex-end;gap:1.5rem;padding:1.25rem}
 .sticker{background:var(--pink);border:var(--b);padding:1rem;margin:0;transform:rotate(-3deg);box-shadow:6px 6px 0 var(--ink);font-weight:700}
 .tape{background:var(--paper);border:3px dashed var(--ink);padding:.9rem;margin:0;transform:rotate(1.5deg)}
