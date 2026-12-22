@@ -37,10 +37,17 @@ dt{color:#0a6f8a;font-size:.75rem}dd{margin:0;font-weight:600}
 .draw{grid-area:draw;min-width:0}
 #bike{display:block;width:100%;height:auto;max-height:52vh;max-height:52svh;border:2px solid var(--prus);background:rgba(255,255,255,.7)}
 #bike path,#bike circle,#bike rect{fill:none;stroke:var(--prus);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#bike path.f,#bike rect.f,#bike circle.f{fill:#f6fafc}
+#bike .t2{stroke-width:2}
+#bike .chain{stroke-width:4;stroke-dasharray:3 2.2;stroke-linecap:butt}
+#bike .teeth{stroke-width:3;stroke-dasharray:2.6 2.7;stroke-linecap:butt}
+#bike .teeth2{stroke-dasharray:3 4}
+#bike .ground{stroke-width:1;stroke-dasharray:none}
+#bike .loom{stroke-dasharray:5 3}
 #bike .thin{stroke-width:1.2;stroke:var(--cyan)}
 #bike .hot{stroke:var(--orange);fill:rgba(255,95,10,.18)}
 #bike .badge circle{fill:var(--paper);stroke-width:2.5}
-#bike .badge text{font:600 30px "IBM Plex Mono",monospace;fill:var(--ink);stroke:none}
+#bike .badge text{font:600 32px "IBM Plex Mono",monospace;fill:var(--ink);stroke:none}
 #bike .guide path{stroke:var(--cyan);stroke-width:1;stroke-dasharray:8 7;opacity:.55}
 #bike .dim path{stroke:var(--prus);stroke-width:1.5}
 #bike .dim text{font:500 14px "IBM Plex Mono",monospace;fill:var(--prus)}
