@@ -71,11 +71,16 @@
 
 <section class="build" id="build" aria-labelledby="h-build">
   <h2 id="h-build">Build a bouquet</h2>
-  <p class="lede">Add at least five stems. The drawing grows as you choose. When you are happy, copy the message and send it to the shop.</p>
+  <p class="lede">Add at least five stems, up to 100, one at a time or ten at a time. The drawing grows as you choose. Prices are illustrative. When you are happy, copy the message and send it to the shop.</p>
   <div class="builder">
     <form class="stems" id="form" onsubmit="return false">
       <fieldset>
         <legend>Stems</legend>
+        <div class="cap">
+          <p class="capline"><strong id="count">0 of 100 stems</strong><button type="button" class="clr" id="clear">Clear all</button></p>
+          <div class="bar" id="bar" role="progressbar" aria-label="Stems in your bouquet" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
+          <p class="hint full" id="full" hidden>Bouquet is full (100 stems)</p>
+        </div>
         <noscript><p>The builder needs JavaScript. Call or visit the shop to order.</p></noscript><ul id="stem-list"></ul>
       </fieldset>
       <fieldset class="opts">
@@ -91,7 +96,9 @@
     </form>
     <div class="view">
       <svg id="preview" viewBox="0 0 300 380" role="img" aria-label="Your bouquet is empty. Add stems to start."></svg>
-      <p class="total" aria-live="polite"><span id="count">0 stems</span> <strong id="total">£0.00</strong></p>
+      <p class="cap2" id="caption">Your bouquet is empty.</p>
+      <p class="total"><span>Total with options</span> <strong id="total">£0.00</strong></p>
+      <p class="sr" id="live" role="status" aria-live="polite"></p>
       <button class="btn" type="button" id="make" disabled>Write my order message</button>
       <p class="hint" id="hint">Add at least 5 stems to continue.</p>
       <div class="msg" id="msgbox" hidden>
@@ -120,6 +127,7 @@
 
 <script src="vendor/anime.min.js"></script>
 <script src="vendor/vanilla-tilt.min.js"></script>
+<script src="js/price.js"></script>
 <script src="js/petal.js"></script>
 </body>
 </html>
