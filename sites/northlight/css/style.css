@@ -1,4 +1,4 @@
-:root{--paper:#F5F4F0;--greige:#DDD9D0;--stone:#5F5B54;--ink:#15171C;--blue:#17307A;--pad:clamp(1rem,3.2vw,3rem)}
+:root{--paper:#EFF1F0;--greige:#D6DBD9;--stone:#4F5755;--ink:#15171C;--blue:#17307A;--pad:clamp(1rem,3.2vw,3rem)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 "Schibsted Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
@@ -7,7 +7,7 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.035em;line-height:.98}
 p{margin:0 0 1em}
-.meta,dt,.n,.y,.hs-ui,address,.banner{font-family:"DM Mono",ui-monospace,Consolas,monospace}
+.n,.y,.banner{font-family:"DM Mono",ui-monospace,Consolas,monospace}
 .meta{font-size:.875rem;line-height:1.5;color:var(--stone);margin:0 0 1rem}
 .lede{font-size:clamp(1.125rem,1.7vw,1.4rem);line-height:1.4;max-width:34em}
 .skip{position:absolute;left:.5rem;top:-4rem;background:var(--blue);color:#fff;padding:.6rem 1rem;z-index:50}
@@ -21,9 +21,10 @@ p{margin:0 0 1em}
 .mast{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem 2rem;padding:1.25rem var(--pad);border-bottom:1px solid var(--greige)}
 .mark{display:inline-flex;align-items:center;min-height:44px;font-size:1.5rem;font-weight:700;letter-spacing:-.04em;text-decoration:none}
 .mark span{color:var(--blue)}
-.mast nav{display:flex;flex-wrap:wrap;gap:0 .25rem;margin-left:-.6rem}
-.mast nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .6rem;text-decoration:none;border-bottom:1px solid transparent}
-.mast nav a:hover{border-color:var(--blue);color:var(--blue)}
+.toc{margin:2rem 0 0;max-width:30rem}.toc ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.toc a{display:flex;align-items:center;gap:1rem;min-height:52px;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid var(--greige);transition:padding-left .2s,color .2s}
+.toc a:hover{padding-left:.75rem;color:var(--blue)}.toc .n{color:var(--blue);font-size:.875rem;width:1rem}
+.fnav{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin:1rem 0 .5rem}.fnav a,.contact .meta a{display:inline-flex;min-width:44px;align-items:center;min-height:44px}
 
 .hero{display:grid;grid-template-columns:1fr;gap:1.5rem;padding:clamp(1.25rem,5vw,4.5rem) var(--pad) clamp(2rem,7vw,6rem)}
 .hero h1{font-size:clamp(2.6rem,7.4vw,7.2rem);max-width:11ch;margin:0 0 1.5rem}
@@ -140,7 +141,7 @@ dd{margin:0}
 .contact a:focus-visible{outline-color:#fff}
 .contact .big{font-size:clamp(2.4rem,7vw,5.5rem);letter-spacing:-.035em;line-height:1;margin:1.5rem 0}
 .contact address{font-style:normal;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}
-.contact .word{font-size:clamp(3rem,16.5vw,17rem);font-weight:700;letter-spacing:-.06em;line-height:.85;margin:2rem 0 1rem;white-space:nowrap;color:#2A4799}
+.contact .word{font-size:clamp(3rem,16.5vw,17rem);font-weight:700;letter-spacing:-.06em;line-height:.85;margin:2rem 0 1rem;white-space:nowrap;color:#6F88D6}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 html.lenis,html.lenis body{height:auto}
