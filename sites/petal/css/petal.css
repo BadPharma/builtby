@@ -7,17 +7,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 var(--bod
 a{color:var(--ink)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--lilac)}
 h1,h2,h3,.logo,dt,legend,.n{font-family:var(--hand);line-height:1.1}
-.banner{background:var(--pist);border-bottom:2px solid var(--ink);padding:.5rem 1rem;display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;font-size:.9rem}
-.banner{align-items:center}.banner p{margin:0}.banner a{font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 .5rem}
 .spine{position:absolute;left:8px;top:90px;height:calc(100% - 180px);width:60px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;pointer-events:none}
 .mast{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1.5rem;padding:1rem 1.25rem 0 5rem}
 .logo{font-weight:800;font-size:1.6rem;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .logo span{color:var(--lilac);-webkit-text-stroke:1.5px var(--ink)}
-.mast nav a{margin-left:.25rem;padding:0 .6rem;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.back{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 1rem;font-weight:600;font-size:.95rem;border:2px solid var(--ink);border-radius:1.4rem;background:var(--paper);text-decoration:none}.back:hover{background:var(--pist)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:2rem}
+.tags a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;font:600 1rem var(--hand);text-decoration:none;border:2px dashed var(--ink);border-radius:var(--wob)}
+.tags a:nth-child(2){transform:rotate(-1.5deg);background:var(--lilac)}.tags a:nth-child(3){transform:rotate(1deg);background:var(--pist)}.tags a:hover{background:var(--peach)}
+footer nav{display:flex;flex-wrap:wrap;gap:0 .25rem;margin:0 0 .5rem -.6rem}footer nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 .6rem}footer p{margin:0}
 main>section,footer{padding-left:5rem;padding-right:1.25rem;max-width:1280px;margin-inline:auto}
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:1rem 2rem;align-items:center;padding-top:2.5rem;padding-bottom:3rem}
 .hero h1{font-size:clamp(2.2rem,5.2vw,4.4rem);font-weight:800;margin:0 0 1.25rem}
-.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lilac) 62% 90%,transparent 90%)}
+.hero h1 em{font-style:normal;box-shadow:inset 0 -.32em var(--lilac)}
 .hero p{max-width:32rem}
 .bloom{width:100%;max-height:78svh;height:auto}
 .btn{display:inline-block;font:600 1.05rem var(--hand);background:var(--ink);color:var(--paper);padding:.8rem 1.5rem;border:2px solid var(--ink);border-radius:var(--wob);text-decoration:none;cursor:pointer}
@@ -59,7 +61,7 @@ legend{font-weight:800;font-size:1.25rem;padding:0 .5rem}
 input[type=date],input[type=text]{font:inherit;font-size:1rem;color:var(--ink);border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:.5rem .7rem;min-height:2.75rem;max-width:100%}
 input[type=checkbox],input[type=radio]{width:24px;height:24px;flex:none;accent-color:var(--ink);margin:0 .6rem 0 0}
 .view{position:sticky;top:1rem;background:var(--paper);border:2.5px solid var(--ink);border-radius:var(--wob);padding:1.25rem 1.5rem 1.5rem}
-#preview{width:100%;height:auto;max-height:420px;background:radial-gradient(circle at 50% 70%,#EDE7FB,transparent 70%)}
+#preview{width:100%;height:auto;max-height:420px;background:#EDE7FB}
 .total{display:flex;justify-content:space-between;align-items:baseline;font:600 1.1rem var(--hand);margin:.5rem 0 1rem}
 .total strong{font-size:2rem;font-weight:800}
 .hint{font-size:.95rem;margin:.6rem 0 0}
@@ -78,13 +80,12 @@ footer{padding-top:2rem;padding-bottom:3rem;font-size:.9rem}
  .view{position:static}
 }
 @media (max-width:640px){
- .banner{padding:.25rem .75rem}.msg textarea{font-size:1rem}
+.msg textarea{font-size:1rem}
  .step button{min-width:44px;height:44px}
  #stem-list li{grid-template-columns:3rem 1fr}.step{grid-column:1/-1;justify-content:space-between;gap:.2rem}.step output{min-width:2rem}
  fieldset{padding-left:1rem;padding-right:1rem}
  .spine{display:none}
  .mast{padding-left:1.25rem}main>section,footer{padding-left:1.25rem}
  .plates{grid-template-columns:1fr}
- .mast nav a{margin:0}.mast nav{display:flex;flex-wrap:wrap;margin-left:-.6rem}
 }
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}html{scroll-behavior:auto}}
