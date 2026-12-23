@@ -104,7 +104,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 1.25rem}footer nav a{display:inline
 .stage{display:none}
 .stop{padding:1.25rem 1rem}
 .panel{background:var(--paper);border:var(--b);box-shadow:8px 8px 0 var(--ink);padding:1.25rem;max-width:34rem}
-.panel h1{margin:0 0 1rem;font-size:clamp(3.4rem,13vw,8rem);line-height:.88;color:var(--blue)}
+.panel h1{margin:0 0 .7rem;font-size:clamp(2.6rem,9vw,4.6rem);line-height:.9;color:var(--blue)}
 .panel h1 span{display:block}.panel h1 .l2{color:var(--ink);margin-left:.4em}
 .panel h1 .l3{color:#e0236f;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
 .panel h2{margin:0 0 .6rem;font-size:clamp(2rem,5vw,3.2rem);line-height:.95}
@@ -121,3 +121,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 1.25rem}footer nav a{display:inline
 .walk .ready,.walk.loaded .loading{display:none}.walk.loaded .ready{display:inline}
 .only3d{display:none}.walk.is3d .only3d{display:block}
 @media (max-width:640px){.walk.is3d .stop{padding-bottom:6vh}.panel{padding:1rem}}
+
+/* compact first card so more of the shop shows */
+#stop0 .panel{max-width:27rem;padding:1rem}
+#stop0 .sticker{margin:.4rem 0;padding:.6rem .7rem;font-size:.95rem}
+#stop0 .stickers{flex-direction:row;flex-wrap:wrap;gap:.45rem;margin:.7rem 0 0}
+#stop0 .stickers a{min-height:40px;padding:0 .7rem;font-size:1rem;box-shadow:3px 3px 0 var(--ink);transform:none}
+#stop0 .tape{margin:.7rem 0 0;padding:.4rem .5rem;font-size:.8rem}
+.walk.is3d #stop0{min-height:calc(100vh - 7rem);min-height:calc(100svh - 7rem);padding-bottom:1.25rem}
