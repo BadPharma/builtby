@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop | Petal &amp; Pine (concept build)</title>
+<meta name="description" content="Concept build: a small online shop for a fictional florist, set up the way a Shopify store usually is, with stock counts, a cart and a demo checkout. Nothing is sold.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+<aside aria-label="About this concept build"><p class="concept">Concept build by Amal Solomons. A made-up shop, laid out the way a small Shopify store usually is. Nothing here is sold and no payment is taken. <a href="index.html">Back to Petal &amp; Pine</a> <a href="../../index.html#work">Back to portfolio</a></p></aside>
+<header class="top">
+  <a class="logo" href="index.html">Petal <span>&amp;</span> Pine</a>
+  <button type="button" class="cartbtn" id="cartbtn" aria-haspopup="dialog">Cart <span id="cartcount" aria-label="items in cart">0</span></button>
+</header>
+
+<main id="main">
+  <h1>Shop</h1>
+  <p class="lede">Ready-made bouquets and a few things for the vase. Stock counts are live in this demo: add something to the cart and a demo order takes it off the shelf. <button type="button" class="link" id="reset">Put the shelves back</button></p>
+  <div class="bar">
+    <div role="group" aria-label="Filter products" class="filters" id="filters">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="bouquets" aria-pressed="false">Bouquets</button>
+      <button type="button" data-f="dried" aria-pressed="false">Dried and wreaths</button>
+      <button type="button" data-f="extras" aria-pressed="false">Vases and extras</button>
+    </div>
+    <label class="sort">Sort <select id="sort"><option value="feat">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select></label>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <noscript><p class="lede">The shop needs JavaScript. This is a demo, so nothing is lost.</p></noscript>
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+</main>
+
+<dialog id="pdp" aria-labelledby="pdp-h"><form method="dialog" class="x"><button aria-label="Close product">Close</button></form><div id="pdpbody"></div></dialog>
+
+<dialog id="cart" class="drawer" aria-labelledby="cart-h">
+  <form method="dialog" class="x"><button aria-label="Close cart">Close</button></form>
+  <h2 id="cart-h">Your cart</h2>
+  <ul id="lines" class="lines"></ul>
+  <p class="sub"><span>Subtotal</span> <strong id="subtotal">£0.00</strong></p>
+  <p class="hint">Delivery is worked out at checkout. Collection from the shop is free.</p>
+  <button type="button" class="btn" id="tocheckout" disabled>Checkout</button>
+</dialog>
+
+<dialog id="checkout" class="wide" aria-labelledby="co-h">
+  <form method="dialog" class="x"><button aria-label="Close checkout">Close</button></form>
+  <div id="cobody"></div>
+</dialog>
+
+<footer><p>Concept build by Amal Solomons. Fictional business: all names, products, prices and stock are invented. The checkout is a demo: it asks for no card details and sends nothing. Drawings are made in SVG.</p></footer>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+var assert=require("assert"),C=require("./cart.js");global.window={};
+var P=[{id:"a",variants:[{id:"x",pence:1099,stock:3}]},{id:"b",variants:[{id:"y",pence:300,stock:5}]}];
+var stock={"a:x":3,"b:y":5};
+var c=C.add({},stock,"a:x",2);assert.deepStrictEqual(c,{"a:x":2});
+assert.strictEqual(C.add(c,stock,"a:x",2),c,"cannot pass the stock on the shelf");
+assert.deepStrictEqual(C.add(c,stock,"a:x",-2),{});
+assert.strictEqual(C.add({},stock,"a:x",-1).hasOwnProperty("a:x"),false);
+assert.strictEqual(C.add({},stock,"zzz:q",1).hasOwnProperty("zzz:q"),false,"unknown item");
+c=C.add(c,stock,"b:y",3);assert.strictEqual(C.subtotal(P,c),2*1099+3*300);
+assert.strictEqual(C.items(c),5);
+assert.strictEqual(C.delivery("deliver",3098),500);assert.strictEqual(C.delivery("deliver",4000),0);assert.strictEqual(C.delivery("collect",1000),0);assert.strictEqual(C.delivery("deliver",0),0);
+assert.deepStrictEqual(C.commit(c,stock),{"a:x":1,"b:y":2});
+assert.strictEqual(C.left(stock,"a:x",c),1);assert.strictEqual(C.fmt(2098),"\u00a320.98");
+console.log("cart tests passed");
