@@ -29,7 +29,7 @@ function reply(bool $wantsJson, int $status, bool $ok, string $message): void
     } else {
         header('Content-Type: text/html; charset=utf-8');
         $m = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
-        echo '<!DOCTYPE html><html lang="en-GB"><meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        echo '<!DOCTYPE html><html lang="en-GB"><meta charset="utf-8"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-white.ico" sizes="any" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">'
            . '<title>Quote request</title><body style="font:1.1rem/1.6 Georgia,serif;max-width:36rem;margin:3rem auto;padding:0 1rem">'
            . '<p>' . $m . '</p><p><a href="index.html">Back to the site</a></p></body></html>';
     }
