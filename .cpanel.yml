@@ -5,4 +5,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=$HOME/builtby.amalsolomons.com/
     - /bin/mkdir -p ${DEPLOYPATH}
-    - /bin/cp -R *.html *.js *.php style.css fonts img sites vendor .htaccess ${DEPLOYPATH}
+    - /bin/cp -R *.html *.js *.php *.ico *.png style.css fonts img sites vendor .htaccess ${DEPLOYPATH}
