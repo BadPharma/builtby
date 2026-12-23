@@ -87,7 +87,10 @@ if (!in_array($content, CONTENT, true)) {
 
 // Rate limit: one small file per period, one timestamp a line, opened locked so simultaneous
 // requests are counted one after another. IPs are salted hashes, never stored plainly.
-$dir = rtrim(getenv('QUOTE_DATA_DIR') ?: (($_SERVER['DOCUMENT_ROOT'] ?? '') !== '' ? dirname($_SERVER['DOCUMENT_ROOT']) . '/builtby-data' : sys_get_temp_dir() . '/builtby-data'), '/\\');
+$docRoot = rtrim($_SERVER['DOCUMENT_ROOT'] ?? '', '/\\');
+// Keep the data folder above the web root. A subdomain folder lives inside public_html, so go up one more level there.
+$above = $docRoot === '' ? '' : (basename(dirname($docRoot)) === 'public_html' ? dirname(dirname($docRoot)) : dirname($docRoot));
+$dir = rtrim(getenv('QUOTE_DATA_DIR') ?: ($above !== '' ? $above . '/builtby-data' : sys_get_temp_dir() . '/builtby-data'), '/\\');
 if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
     $dir = sys_get_temp_dir();
 }
