@@ -62,3 +62,7 @@ dialog h2{margin:0 0 .75rem;font-size:1.7rem}
 footer{max-width:1200px;margin:0 auto;padding:1rem 1.25rem 2rem;font-size:.85rem}
 @media(max-width:700px){.pdp,.co{grid-template-columns:1fr}dialog.drawer{border-radius:1rem 1rem 0 0;margin:auto 0 0;height:auto;max-height:90vh}.top{padding:.5rem .75rem}}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-3px)}}
+/* aligned cards: titles reserve two lines, so price, badge and button line up across a row */
+.card .body{gap:.5rem}
+.card .body p{margin:0}
+.card .open{display:block;min-height:2.4em;line-height:1.2}
