@@ -19,7 +19,7 @@ export function letterize(el) {
 
 // Hero: letters rise in once; on a fine pointer, letters near it lift and pick up the accent.
 const heroLetters = letterize(document.querySelector('.hero h1'));
-const INK = '#0E1116', ACC = '#2447F5';
+const INK = '#F1F2F4', ACC = '#7F9BFF';
 if (!reduce) {
   gsap.from(heroLetters, { y: 36, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.025 });
   if (matchMedia('(pointer: fine)').matches) {

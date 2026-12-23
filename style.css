@@ -1,4 +1,4 @@
-:root{--paper:#F4F5F7;--ink:#0E1116;--mute:#566070;--rule:#D3D7DE;--acc:#2447F5;--field:#fff}
+:root{color-scheme:dark;--paper:#0A0C10;--ink:#F1F2F4;--mute:#97A0AE;--rule:#242933;--acc:#7F9BFF;--field:#12151B}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -9,7 +9,7 @@ a:hover{color:var(--acc)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ink);color:#fff;padding:.7rem 1rem;z-index:20}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ink);color:var(--paper);padding:.7rem 1rem;z-index:20}
 .skip:focus{top:.5rem}
 .wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
 
@@ -30,10 +30,10 @@ nav .btn{margin-left:.5rem}
 }
 @media (max-width:899px){nav .btn{margin-left:auto}.avail{flex-basis:100%;order:3;min-height:0}.avail{display:none}}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--ink);color:#fff;padding:.6rem 1.3rem;text-decoration:none;font:600 1rem "Familjen Grotesk",system-ui,sans-serif;border:1px solid var(--ink);border-radius:999px;cursor:pointer}
-.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--ink);color:var(--paper);padding:.6rem 1.3rem;text-decoration:none;font:600 1rem "Familjen Grotesk",system-ui,sans-serif;border:1px solid var(--ink);border-radius:999px;cursor:pointer}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--paper)}
 .btn.alt{background:transparent;color:var(--ink)}
-.btn.alt:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.alt:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .btn.sm{padding:.4rem 1rem}
 .btn:disabled{opacity:.6;cursor:wait}
 
@@ -61,7 +61,7 @@ nav .btn{margin-left:.5rem}
 .row{display:grid;grid-template-columns:1fr;gap:.25rem 1.5rem;align-items:baseline;padding:1.1rem 0;text-decoration:none;min-height:44px}
 .row .nm{font-size:clamp(1.9rem,5.2vw,3.2rem);font-weight:600;letter-spacing:-.035em;line-height:1.02;transition:transform .25s}
 .row .meta{padding-bottom:.25rem}
-.inl{display:block;width:100%;height:auto;margin-top:.75rem;border:1px solid var(--rule);background:#e4e6ea}
+.inl{display:block;width:100%;height:auto;margin-top:.75rem;border:1px solid var(--rule);background:#161a22}
 @media (min-width:640px){.row{grid-template-columns:1fr auto}}
 /* hover preview (fine pointers, motion allowed, JS on) */
 .peek{position:fixed;left:0;top:0;width:min(24rem,40vw);aspect-ratio:8/5;pointer-events:none;opacity:0;z-index:30;transition:opacity .15s;display:none}
@@ -70,7 +70,7 @@ nav .btn{margin-left:.5rem}
 .js.hov .inl{display:none}
 .js.hov .peek{display:block}
 .js.hov .row:hover .nm,.js.hov .row:focus-visible .nm{transform:translateX(.6rem);color:var(--acc)}
-.js.hov .index:hover .row:not(:hover) .nm{color:#8a92a0}
+.js.hov .index:hover .row:not(:hover) .nm{color:#4A5261}
 
 
 .quick{list-style:none;margin:0;padding:0}
@@ -97,7 +97,7 @@ nav .btn{margin-left:.5rem}
 /* quote form */
 .quote{display:grid;gap:1rem;max-width:34rem}
 .quote label{display:grid;gap:.35rem;font-weight:600;font-size:1rem}
-.quote input,.quote select,.quote textarea{font:400 1rem "Familjen Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid #8a92a0;border-radius:2px;padding:.65rem .75rem;min-height:44px;width:100%}
+.quote input,.quote select,.quote textarea{font:400 1rem "Familjen Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid #5A6373;border-radius:2px;padding:.65rem .75rem;min-height:44px;width:100%}
 .quote input:focus-visible,.quote select:focus-visible,.quote textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--ink)}
 .quote p{margin:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
