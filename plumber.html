@@ -1,23 +1,36 @@
 <!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fenwick &amp; Daughter Plumbing (concept build)</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#0f1f3a;font:1.05rem/1.55 Archivo,Arial,sans-serif}
-.demo{background:#14211B;color:#fff;font:.9rem/1.3 Arial,sans-serif;padding:.5rem 1rem;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.demo a{color:#e9c46a}
-a:focus-visible{outline:3px solid #f2b705;outline-offset:3px}.w{max-width:980px;margin:0 auto;padding:0 1.25rem}
-.hero{background:#1d3b6b;color:#fff;padding:2.5rem 0 3rem}
-.hd{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}.hd img{width:100%;height:auto;display:block;border-radius:6px}@media(max-width:700px){.hd{grid-template-columns:1fr}}.ph{margin:.4rem 0 0;font-size:.85rem;opacity:.75}.hero h1{font-weight:900;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;margin:0 0 1rem;max-width:14ch}
-.call{display:inline-block;background:#f2b705;color:#0f1f3a;font-weight:900;font-size:1.6rem;padding:.8rem 1.4rem;text-decoration:none;border-radius:4px}
-.hero small{display:block;margin-top:.7rem;opacity:.9}
-.jobs{padding:2.5rem 1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
-.jobs h2{margin:0 0 .3rem;font-size:1.25rem;border-top:6px solid #f2b705;padding-top:.6rem}.jobs p{margin:0}
-.band{background:#0f1f3a;color:#fff;padding:1.5rem 0}.band p{margin:0;font-weight:800;font-size:1.3rem}
-.area{padding:2rem 1.25rem 3rem}footer{padding:1rem 0 2rem;font-size:.9rem}
-.wd{display:inline-block;white-space:nowrap}.ltr{display:inline-block}.pipe{position:fixed;right:0;top:0;bottom:0;width:12px;background:#d9e2f0;z-index:20}.water{position:absolute;inset:0;background:#2f6fd0;transform:scaleY(0);transform-origin:bottom}</style></head><body data-page="plumber"><div class="pipe" aria-hidden="true"><div class="water"></div></div><div class="demo"><span>Concept build by Amal Solomons. Fictional business, made to show my work.</span><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px">Back to portfolio</a></div>
-<section class="hero"><div class="w hd"><div><h1>Leak at 2am? We pick up.</h1><a class="call" href="tel:+440000000000">Call 0000 000 0000</a><small>Placeholder number: this is a concept build. Same-day call-outs across south-east London.</small></div><img src="img/stock/plumber-sink.webp" width="1000" height="750" alt="A plumber reaching under a kitchen sink to fix the waste pipes"></div></section>
-<div class="w jobs">
-<div><h2>Burst pipes and leaks</h2><p>We stop the water first, then fix it properly. Fixed call-out fee quoted on the phone.</p></div>
-<div><h2>Boilers and heating</h2><p>Servicing, repairs and replacements. We tell you if a repair isn't worth it.</p></div>
-<div><h2>Bathrooms and kitchens</h2><p>Taps, toilets, showers and full fit-outs, priced in writing before we start.</p></div></div>
-<div class="band"><div class="w"><p>One price before work starts. No surprise extras.</p></div></div>
-<div class="w area"><h2>Where we work</h2><p>Lewisham, Greenwich, Catford, Sydenham and nearby. (Invented for this concept.)</p></div>
-<footer><div class="w">Concept build: all names, numbers and details are invented.<p class="ph">Photography: free stock images, not of this business.</p></div></footer><script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script type="module" src="demo.js"></script></body></html>
+*{box-sizing:border-box}body{margin:0;overflow-x:clip;background:#ffd400;color:#111;font:1.1rem/1.5 Archivo,Arial,sans-serif}
+a:focus-visible{outline:4px solid #111;outline-offset:3px}.w{max-width:980px;margin:0 auto;padding:0 1.25rem}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;margin:0}
+.hero{position:relative;padding:4.2rem 0 3rem}
+.back{position:absolute;top:.6rem;left:.9rem;display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;background:#111;color:#ffd400;font-weight:700;font-size:.9rem;text-decoration:none}
+.back:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px #111}
+.hd{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}.hd img{width:100%;height:auto;display:block;border:6px solid #111}@media(max-width:700px){.hd{grid-template-columns:1fr}}
+.ph{margin:.4rem 0 0;font-size:.85rem}
+.hero h1{font-size:clamp(3.2rem,10vw,6.4rem);line-height:.95;margin:0 0 1.2rem}
+.call{display:block;width:fit-content;max-width:100%;background:#111;color:#ffd400;font:400 clamp(1.6rem,6vw,2.4rem) Anton,Impact,sans-serif;text-transform:uppercase;padding:.7rem 1.2rem;text-decoration:none}
+.call:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px #111}
+.hero small{display:block;margin-top:.8rem;font-weight:600;max-width:30rem}
+.hazard{height:26px;background:repeating-linear-gradient(-45deg,#111 0 22px,#ffd400 22px 44px)}
+.jobs{background:#fff;padding:2.5rem 0}.jobs ol{list-style:none;margin:0;padding:0;counter-reset:j}
+.jobs li{counter-increment:j;display:grid;grid-template-columns:4.5rem 1fr;gap:1rem;padding:1.1rem 0;border-top:6px solid #111}
+.jobs li:before{content:counter(j);font:400 3.4rem/1 Anton,Impact,sans-serif;color:#111}
+.jobs h2{font-size:1.9rem;margin:0 0 .2rem}.jobs p{margin:0;max-width:34rem}
+.band{background:#111;color:#ffd400;padding:2rem 0}.band p{margin:0;font:400 clamp(1.8rem,5vw,3rem)/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.area{padding:2.5rem 1.25rem 3rem}.area h2{font-size:2rem;margin-bottom:.5rem}
+footer{background:#111;color:#fff;padding:1.5rem 0 2.5rem;font-size:.9rem}
+.wd{display:inline-block;white-space:nowrap}.ltr{display:inline-block}.pipe{position:fixed;right:0;top:0;bottom:0;width:12px;background:#d9e2f0;z-index:20;border-left:2px solid #111}.water{position:absolute;inset:0;background:#2f6fd0;transform:scaleY(0);transform-origin:bottom}.jump{list-style:none;margin:1.4rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.2rem}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.jump a{color:#111;text-decoration:underline;text-decoration-thickness:3px}
+</style></head><body data-page="plumber"><div class="pipe" aria-hidden="true"><div class="water"></div></div>
+<header class="hero"><a class="back" href="index.html#work">Back to portfolio</a><div class="w hd"><div><h1>Leak at 2am? We pick up.</h1><a class="call" href="tel:+440000000000">Call 0000 000 0000</a><small>Placeholder number: this is a concept build. Same-day call-outs across south-east London.</small><nav aria-label="Jump to"><ul class="jump"><li><a href="#jobs">What we fix</a></li><li><a href="#area">Where we work</a></li></ul></nav></div><img src="img/stock/plumber-sink.webp" width="1000" height="750" alt="A plumber reaching under a kitchen sink to fix the waste pipes"></div></header>
+<div class="hazard" aria-hidden="true"></div>
+<main>
+<section class="jobs" id="jobs"><div class="w"><ol>
+<li><div><h2>Burst pipes and leaks</h2><p>We stop the water first, then fix it properly. Fixed call-out fee quoted on the phone.</p></div></li>
+<li><div><h2>Boilers and heating</h2><p>Servicing, repairs and replacements. We tell you if a repair isn't worth it.</p></div></li>
+<li><div><h2>Bathrooms and kitchens</h2><p>Taps, toilets, showers and full fit-outs, priced in writing before we start.</p></div></li></ol></div></section>
+<section class="band"><div class="w"><p>One price before work starts. No surprise extras.</p></div></section>
+<section class="w area" id="area"><h2>Where we work</h2><p>Lewisham, Greenwich, Catford, Sydenham and nearby. (Invented for this concept.)</p></section>
+</main>
+<footer><div class="w">Concept build by Amal Solomons. Fictional business: all names, numbers and details are invented.<p class="ph">Photography: free stock images, not of this business.</p></div></footer><script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script type="module" src="demo.js"></script></body></html>

@@ -1,26 +1,47 @@
 <!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rye &amp; Ember Bakery (concept build)</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3dfe0;color:#3a1a24;font:1.05rem/1.6 "Work Sans",Arial,sans-serif}
-.demo{background:#14211B;color:#fff;font:.9rem/1.3 Arial,sans-serif;padding:.5rem 1rem;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.demo a{color:#e9c46a}
-a:focus-visible{outline:3px solid #3a1a24;outline-offset:3px}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:clip;background:#e8ebe6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:#2b2118;font:1.05rem/1.6 "Work Sans",Arial,sans-serif}
+a{color:inherit}a:focus-visible{outline:3px solid #2b2118;outline-offset:3px}
 .w{max-width:960px;margin:0 auto;padding:0 1.25rem}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1;margin:0}
-header{padding:3rem 0 2rem}.hd{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center}.hd img,.ord img{width:100%;height:auto;display:block;border-radius:1rem}.ord img{margin-top:1.2rem}@media(max-width:700px){.hd{grid-template-columns:1fr}}.ph{margin:.4rem 0 0;font-size:.85rem;opacity:.75}header h1{font-size:clamp(3rem,10vw,7rem);color:#8a3b55}
-header p{max-width:30rem;font-size:1.2rem}
-.btn{display:inline-block;background:#3a1a24;color:#fff;padding:.8rem 1.4rem;text-decoration:none;font-weight:600;border-radius:999px}
-.bands{background:#8a3b55;color:#fff;padding:2.5rem 0}.bands h2{font-size:2rem;margin-bottom:1rem}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem 2rem;list-style:none;padding:0;margin:0}
-.menu li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dotted #fff;padding:.5rem 0}
-.info{padding:2.5rem 1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
-.info h2{font-size:1.5rem;margin-bottom:.5rem}table{border-collapse:collapse}td{padding:.15rem 1.5rem .15rem 0}
-footer{padding:1.5rem 0;font-size:.9rem}
-.wd{display:inline-block;white-space:nowrap}.ltr{display:inline-block}.ticker{overflow:hidden;background:#3a1a24;color:#f3dfe0;font:800 1.6rem Fraunces,Georgia,serif;white-space:nowrap}.ticker-track{display:inline-block;padding:.5rem 0}.ticker-track span{margin-right:2rem}</style></head><body data-page="bakery"><div class="demo"><span>Concept build by Amal Solomons. Fictional business, made to show my work.</span><a href="index.html" style="display:inline-flex;align-items:center;min-height:44px">Back to portfolio</a></div>
-<header><div class="w hd"><div><h1>Rye &amp; Ember</h1><p>Slow-fermented sourdough and morning pastries, baked in small batches. Order for collection before 5pm and it's warm at 8.</p><a class="btn" href="#order">Order for collection</a></div><img src="img/stock/bakery-loaves.webp" width="1000" height="663" alt="Freshly baked sourdough loaves cooling on a wire rack"></div></header>
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Warm at 8</span><span>Baked small, sold out by 2</span><span>Warm at 8</span><span>Baked small, sold out by 2</span><span>Warm at 8</span><span>Baked small, sold out by 2</span><span>Warm at 8</span><span>Baked small, sold out by 2</span><span>Warm at 8</span><span>Baked small, sold out by 2</span><span>Warm at 8</span><span>Baked small, sold out by 2</span></div></div><div class="bands"><div class="w"><h2>Today's bake</h2><ul class="menu">
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.top{position:relative;padding:4.2rem 0 2.5rem}
+.back{position:absolute;top:.6rem;left:.9rem;display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:2px solid #2b2118;border-radius:999px;font-size:.9rem;font-weight:600;text-decoration:none;background:#e8ebe6}
+.back:hover{background:#2b2118;color:#e8ebe6}
+.hd{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center}
+.hd h1{font-size:clamp(3rem,10vw,6.6rem);color:#2b2118}
+.hd p{max-width:30rem;font-size:1.2rem}
+.snap{margin:0;background:#fff;padding:.7rem .7rem 1rem;transform:rotate(2.2deg);box-shadow:0 2px 0 #c9cdc4,0 10px 18px -8px rgba(43,33,24,.45)}
+.snap img,.tag img{width:100%;height:auto;display:block}
+.ph{margin:.4rem 0 0;font-size:.85rem}
+.btn{display:inline-flex;align-items:center;min-height:48px;background:#9c3d2b;color:#fff;padding:0 1.5rem;text-decoration:none;font-weight:700;border-radius:.5rem;border:2px dashed #fff;outline:3px solid #9c3d2b;outline-offset:0}
+.btn:focus-visible{outline-color:#2b2118;outline-offset:3px}
+.ticker{overflow:hidden;background:#2b2118;color:#f2d98a;font:400 1.5rem "Alfa Slab One",Georgia,serif;white-space:nowrap}
+.ticker-track{display:inline-block;padding:.55rem 0}.ticker-track span{margin-right:2.5rem}
+.board{background:#24352f;color:#f2f0e6;border:12px solid #8a5a2f;border-radius:.4rem;margin:3rem auto;max-width:900px;padding:2rem 1.5rem 2.2rem;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.board h2{font:700 2.4rem "Shantell Sans",cursive;color:#f2f0e6;margin-bottom:1.2rem}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.4rem 2.5rem;list-style:none;padding:0;margin:0;font-family:"Shantell Sans",cursive}
+.menu li{display:flex;justify-content:space-between;gap:1rem;border-bottom:2px dashed rgba(242,240,230,.35);padding:.6rem 0}.menu b{color:#f2d98a}
+.info{padding:1rem 1.25rem 3rem;display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:start}
+.tag{background:#c9a273;color:#2b2118;padding:1.8rem 1.5rem;border:3px dashed #2b2118;outline:8px solid #c9a273;transform:rotate(-1.2deg)}
+.tag h2{font-size:1.9rem;margin-bottom:.6rem}.tag img{margin-top:1.2rem;border:4px solid #fff}
+.tag .btn{background:#2b2118;border-color:#c9a273;outline-color:#2b2118}
+.side h2{font-size:1.5rem;margin:0 0 .5rem}.side section+section{margin-top:2rem}
+table{border-collapse:collapse}td{padding:.15rem 1.5rem .15rem 0}
+footer{padding:1.5rem 0 2.5rem;font-size:.9rem}
+@media(max-width:700px){.hd,.info{grid-template-columns:1fr}.snap{transform:rotate(1deg)}.tag{outline-width:5px}}
+.wd{display:inline-block;white-space:nowrap}.ltr{display:inline-block}
+.jump{list-style:none;margin:1.4rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.2rem}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.jump a{text-decoration-thickness:2px}
+</style></head><body data-page="bakery">
+<header class="top"><a class="back" href="index.html#work">Back to portfolio</a><div class="w hd"><div><h1>Rye &amp; Ember</h1><p>Slow-fermented sourdough and morning pastries, baked in small batches. Order for collection before 5pm and it's warm at 8.</p><a class="btn" href="#order">Order for collection</a><nav aria-label="On the counter"><ul class="jump"><li><a href="#bake">Today's bake</a></li><li><a href="#order">Order</a></li><li><a href="#times">Opening times</a></li><li><a href="#find">Find us</a></li></ul></nav></div><figure class="snap"><img src="img/stock/bakery-loaves.webp" width="1000" height="663" alt="Freshly baked sourdough loaves cooling on a wire rack"></figure></div></header>
+<main>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Warm at 8</span><span>Baked small, sold out by 2</span><span>Warm at 8</span><span>Baked small, sold out by 2</span><span>Warm at 8</span><span>Baked small, sold out by 2</span><span>Warm at 8</span><span>Baked small, sold out by 2</span><span>Warm at 8</span><span>Baked small, sold out by 2</span><span>Warm at 8</span><span>Baked small, sold out by 2</span></div></div>
+<section class="w" id="bake"><div class="board"><h2>Today's bake</h2><ul class="menu">
 <li data-row><span>Country sourdough</span><b>£4.20</b></li><li data-row><span>Seeded rye</span><b>£4.60</b></li><li data-row><span>Cardamom bun</span><b>£2.80</b></li>
-<li data-row><span>Almond croissant</span><b>£3.40</b></li><li data-row><span>Cheese &amp; chive scone</span><b>£2.60</b></li><li data-row><span>Focaccia slab (serves 6)</span><b>£7.00</b></li></ul></div></div>
-<div class="w info"><div id="order" class="ord"><h2>Order for collection</h2><p>Message us the night before, or pop in. We'll set it aside under your name.</p><a class="btn" href="#order">Place an order</a><img src="img/stock/bakery-loaf.webp" width="900" height="600" loading="lazy" alt="A scored sourdough loaf dusted with flour on a dark cloth"></div>
-<div><h2>Opening times</h2><table><tr><td>Tue to Fri</td><td>7:30 to 3</td></tr><tr><td>Saturday</td><td>7:30 to 2</td></tr><tr><td>Sun and Mon</td><td>Closed</td></tr></table></div>
-<div><h2>Find us</h2><p>12 Example Parade, London<br>(a made-up address for this concept)</p></div></div>
-<footer><div class="w">Concept build: all names, prices and details are invented.<p class="ph">Photography: free stock images, not of this business.</p></div></footer><script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script type="module" src="demo.js"></script></body></html>
+<li data-row><span>Almond croissant</span><b>£3.40</b></li><li data-row><span>Cheese &amp; chive scone</span><b>£2.60</b></li><li data-row><span>Focaccia slab (serves 6)</span><b>£7.00</b></li></ul></div></section>
+<div class="w info"><section id="order" class="tag"><h2>Order for collection</h2><p>Message us the night before, or pop in. We'll set it aside under your name.</p><a class="btn" href="#order">Place an order</a><img src="img/stock/bakery-loaf.webp" width="900" height="600" loading="lazy" alt="A scored sourdough loaf dusted with flour on a dark cloth"></section>
+<div class="side"><section id="times"><h2>Opening times</h2><table><tr><td>Tue to Fri</td><td>7:30 to 3</td></tr><tr><td>Saturday</td><td>7:30 to 2</td></tr><tr><td>Sun and Mon</td><td>Closed</td></tr></table></section>
+<section id="find"><h2>Find us</h2><p>12 Example Parade, London<br>(a made-up address for this concept)</p></section></div></div>
+</main>
+<footer><div class="w">Concept build by Amal Solomons. Fictional business: all names and details are invented.<p class="ph">Photography: free stock images, not of this business.</p></div></footer><script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script type="module" src="demo.js"></script></body></html>
