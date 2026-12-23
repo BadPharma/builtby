@@ -41,5 +41,4 @@
     nx=Math.max(min(),Math.min(0,nx));
     gsap.to(strip,{x:nx,duration:reduce?0:.4,onComplete:function(){d.update();}});
   });
-  if(!reduce){gsap.from('.hero h1 span',{y:60,rotate:-2,opacity:0,duration:.7,stagger:.12,ease:'back.out(1.6)',clearProps:'all'});}
 })();
