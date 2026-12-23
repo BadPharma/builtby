@@ -12,28 +12,23 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<header>
 <div class="banner">
   <p>Concept build by Amal Solomons. Fictional business, made to show my work.</p>
   <a href="../../index.html#work">Back to portfolio</a>
 </div>
-
-<header class="mast">
+<div class="mast">
   <a class="mark" href="#top" aria-label="Northlight, back to top">Northlight<span>.</span></a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#index">Index</a>
-    <a href="#all">Archive</a>
-    <a href="#studio">Studio</a>
-    <a href="#contact">Contact</a>
-  </nav>
+</div>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-text">
-    <p class="meta">Architecture and interiors, London. A fictional studio.</p>
+    <p class="meta">Architecture and interiors in London. A fictional studio.</p>
     <h1>We design rooms around the light they get.</h1>
     <p class="lede">Northlight is an imaginary three-person studio for houses, galleries and small public buildings. We start with where the sun falls at nine, at noon and at four, then draw the walls.</p>
+    <nav class="toc" aria-label="Main"><ol><li><a href="#work"><span class="n">1</span>Selected work</a></li><li><a href="#index"><span class="n">2</span>Index of projects</a></li><li><a href="#all"><span class="n">3</span>Archive and filters</a></li><li><a href="#studio"><span class="n">4</span>The studio</a></li><li><a href="#contact"><span class="n">5</span>Get in touch</a></li></ol></nav>
     <p class="meta note">All photographs on this page are free stock images standing in for project photography. Every project shown is a placeholder.</p>
   </div>
   <figure class="hero-fig">
@@ -45,7 +40,7 @@
 <section class="hs" id="work" aria-labelledby="work-h">
   <div class="hs-track">
     <div class="hs-intro">
-      <p class="meta">Selected work, five placeholder projects</p>
+      <p class="meta">Five placeholder projects</p>
       <h2 id="work-h">Work</h2>
       <p class="lede">Each project below is invented. They show how the studio would present a house, a hall and a stair. <span class="only-h">Keep scrolling and the page moves sideways.</span></p>
     </div>
@@ -53,7 +48,7 @@
     <article class="hs-panel">
       <figure><img src="img/p01.jpg" width="844" height="1500" loading="eager" alt="Tall board-marked concrete walls with a rectangular skylight letting a diagonal beam of sun fall across them, and a low table in front"></figure>
       <div class="hs-cap">
-        <p class="meta">01 &middot; private house &middot; placeholder</p>
+        <p class="meta">Private house, placeholder</p>
         <h3>Skylight House</h3>
         <p>A courtyard plan imagined around one roof opening, so the thickest wall gets the best light at midday.</p>
         <dl><dt>Brief</dt><dd>Family house, fictional</dd><dt>Material</dt><dd>Board-marked concrete, oak</dd></dl>
@@ -63,7 +58,7 @@
     <article class="hs-panel">
       <figure><img src="img/p03.jpg" width="1500" height="1000" loading="eager" alt="A long white arcade of slanting concrete ribs receding to a bright far end, with glass between them"></figure>
       <div class="hs-cap">
-        <p class="meta">02 &middot; public hall &middot; placeholder</p>
+        <p class="meta">Public hall, placeholder</p>
         <h3>Ribbed Hall</h3>
         <p>A covered walk for a small market square, with each rib angled to throw a narrow stripe of sun onto the paving.</p>
         <dl><dt>Brief</dt><dd>Covered market, fictional</dd><dt>Material</dt><dd>White cast stone, glass</dd></dl>
@@ -73,7 +68,7 @@
     <article class="hs-panel">
       <figure><img src="img/p06.jpg" width="1000" height="1500" loading="eager" alt="Grey concrete walls with tie-hole dimples, a long slot window and old timber roof beams above"></figure>
       <div class="hs-cap">
-        <p class="meta">03 &middot; conversion &middot; placeholder</p>
+        <p class="meta">Conversion, placeholder</p>
         <h3>Stair at Timber Court</h3>
         <p>A new concrete stair slotted into an old timber roof. The old beams stay; the new wall only touches them where it has to.</p>
         <dl><dt>Brief</dt><dd>Warehouse conversion, fictional</dd><dt>Material</dt><dd>Smooth concrete, reclaimed timber</dd></dl>
@@ -83,7 +78,7 @@
     <article class="hs-panel">
       <figure><img src="img/p07.jpg" width="1500" height="1105" loading="eager" alt="A heavy rectangular concrete block hanging over a shaded passage, with a pale wall to the right and steps in sunlight"></figure>
       <div class="hs-cap">
-        <p class="meta">04 &middot; studio building &middot; placeholder</p>
+        <p class="meta">Studio building, placeholder</p>
         <h3>Cantilever Studio</h3>
         <p>An artist&rsquo;s workroom pushed out over a lane to give the space below a deep, cool shadow and the room above a north window.</p>
         <dl><dt>Brief</dt><dd>Artists&rsquo; workspace, fictional</dd><dt>Material</dt><dd>Timber-formed concrete</dd></dl>
@@ -93,7 +88,7 @@
     <article class="hs-panel">
       <figure><img src="img/p05.jpg" width="1000" height="1500" loading="eager" alt="A row of tall pinkish concrete columns along a curved covered walkway with brick paving"></figure>
       <div class="hs-cap">
-        <p class="meta">05 &middot; civic walk &middot; placeholder</p>
+        <p class="meta">Civic walk, placeholder</p>
         <h3>Colonnade Walk</h3>
         <p>A rhythm of deep piers that turns a windy pavement into a place to wait out the rain.</p>
         <dl><dt>Brief</dt><dd>Covered pavement, fictional</dd><dt>Material</dt><dd>Exposed aggregate concrete, brick</dd></dl>
@@ -135,13 +130,13 @@
   </div>
   <p class="meta" id="count" role="status" aria-live="polite">Showing all 7 projects.</p>
   <ul class="grid">
-    <li class="card" id="g-skylight" data-cat="house"><figure><img src="img/p01.jpg" width="844" height="1500" loading="lazy" alt="Concrete room with a skylight and a beam of sun on the wall"><figcaption><b>Skylight House</b><span class="meta">House &middot; placeholder</span></figcaption></figure></li>
-    <li class="card" id="g-gallery" data-cat="interior"><figure><img src="img/p02.jpg" width="1064" height="1500" loading="lazy" alt="White gallery room with a large patterned number three on the wall"><figcaption><b>Gallery Three</b><span class="meta">Interior &middot; placeholder</span></figcaption></figure></li>
-    <li class="card" id="g-ribbed" data-cat="public"><figure><img src="img/p03.jpg" width="1500" height="1000" loading="lazy" alt="White slanting concrete ribs along a long covered walk"><figcaption><b>Ribbed Hall</b><span class="meta">Public &middot; placeholder</span></figcaption></figure></li>
-    <li class="card" id="g-loft" data-cat="interior"><figure><img src="img/p04.jpg" width="1500" height="1002" loading="lazy" alt="A dim concrete-floored room with a pool of low sun and a window wall beyond"><figcaption><b>Late Light Loft</b><span class="meta">Interior &middot; placeholder</span></figcaption></figure></li>
-    <li class="card" id="g-colonnade" data-cat="public"><figure><img src="img/p05.jpg" width="1000" height="1500" loading="lazy" alt="Tall concrete columns along a curving covered walkway"><figcaption><b>Colonnade Walk</b><span class="meta">Public &middot; placeholder</span></figcaption></figure></li>
-    <li class="card" id="g-stair" data-cat="house"><figure><img src="img/p06.jpg" width="1000" height="1500" loading="lazy" alt="Grey concrete walls under old timber roof beams"><figcaption><b>Stair at Timber Court</b><span class="meta">House &middot; placeholder</span></figcaption></figure></li>
-    <li class="card" id="g-cantilever" data-cat="public"><figure><img src="img/p07.jpg" width="1500" height="1105" loading="lazy" alt="A concrete block cantilevered over a shaded lane"><figcaption><b>Cantilever Studio</b><span class="meta">Public &middot; placeholder</span></figcaption></figure></li>
+    <li class="card" id="g-skylight" data-cat="house"><figure><img src="img/p01.jpg" width="844" height="1500" loading="lazy" alt="Concrete room with a skylight and a beam of sun on the wall"><figcaption><b>Skylight House</b><span class="meta">House, placeholder</span></figcaption></figure></li>
+    <li class="card" id="g-gallery" data-cat="interior"><figure><img src="img/p02.jpg" width="1064" height="1500" loading="lazy" alt="White gallery room with a large patterned number three on the wall"><figcaption><b>Gallery Three</b><span class="meta">Interior, placeholder</span></figcaption></figure></li>
+    <li class="card" id="g-ribbed" data-cat="public"><figure><img src="img/p03.jpg" width="1500" height="1000" loading="lazy" alt="White slanting concrete ribs along a long covered walk"><figcaption><b>Ribbed Hall</b><span class="meta">Public, placeholder</span></figcaption></figure></li>
+    <li class="card" id="g-loft" data-cat="interior"><figure><img src="img/p04.jpg" width="1500" height="1002" loading="lazy" alt="A dim concrete-floored room with a pool of low sun and a window wall beyond"><figcaption><b>Late Light Loft</b><span class="meta">Interior, placeholder</span></figcaption></figure></li>
+    <li class="card" id="g-colonnade" data-cat="public"><figure><img src="img/p05.jpg" width="1000" height="1500" loading="lazy" alt="Tall concrete columns along a curving covered walkway"><figcaption><b>Colonnade Walk</b><span class="meta">Public, placeholder</span></figcaption></figure></li>
+    <li class="card" id="g-stair" data-cat="house"><figure><img src="img/p06.jpg" width="1000" height="1500" loading="lazy" alt="Grey concrete walls under old timber roof beams"><figcaption><b>Stair at Timber Court</b><span class="meta">House, placeholder</span></figcaption></figure></li>
+    <li class="card" id="g-cantilever" data-cat="public"><figure><img src="img/p07.jpg" width="1500" height="1105" loading="lazy" alt="A concrete block cantilevered over a shaded lane"><figcaption><b>Cantilever Studio</b><span class="meta">Public, placeholder</span></figcaption></figure></li>
   </ul>
 </section>
 
@@ -171,7 +166,8 @@
     <span>1 Example Street, London, XX0 0XX</span>
   </address>
   <p class="word" aria-hidden="true">Northlight</p>
-  <p class="meta">Photography: free stock images. Built by <a href="../../index.html#work">Amal Solomons</a>.</p>
+  <nav class="fnav" aria-label="Footer"><a href="#top">Top</a><a href="#work">Work</a><a href="#all">Archive</a><a href="#studio">Studio</a><a href="../../index.html#work">Back to portfolio</a></nav>
+  <p class="meta">Concept build by Amal Solomons. Fictional business: all names and details are invented. Photography: free stock images.</p>
 </footer>
 
 <script src="vendor/gsap.min.js"></script>

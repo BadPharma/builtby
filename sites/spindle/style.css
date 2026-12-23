@@ -104,3 +104,12 @@ nav a{margin-left:0}
  .back{padding:.7rem}.back b{font-size:1.5rem}.price{font-size:2.2rem}
  .stock,.back em{font-size:1rem}
 }
+
+/* nav lives in the hero as stickers, and in the footer */
+.top{display:block;padding:0;background:var(--blue)}
+.top .banner{padding-top:.2rem;padding-bottom:.2rem}
+.logorow{padding:.4rem max(1rem,env(safe-area-inset-left))}
+.stickers{display:flex;flex-direction:column;gap:.6rem}
+.stickers a{display:flex;align-items:center;min-height:48px;padding:0 1rem;background:var(--paper);color:var(--ink);border:var(--b);box-shadow:5px 5px 0 var(--ink);text-decoration:none;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.25rem}
+.stickers a:nth-child(2){transform:translateX(.6rem) rotate(-1deg)}.stickers a:hover{background:var(--blue);color:var(--paper)}
+footer nav{display:flex;flex-wrap:wrap;gap:0 1.25rem}footer nav a{display:inline-flex;align-items:center;min-height:44px}footer p{margin:0}
