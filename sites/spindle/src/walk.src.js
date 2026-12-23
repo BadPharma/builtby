@@ -11,7 +11,7 @@ if (!renderer) { flat(); } else {
   walk.classList.add("is3d");
   const PAPER = new Color("#ece8dc");
   const scene = new Scene(); scene.background = PAPER; scene.fog = new FogExp2(PAPER, 0.035);
-  const cam = new PerspectiveCamera(60, 1, 0.1, 60);
+  const cam = new PerspectiveCamera(60, 1, 0.25, 40);
   scene.add(new HemisphereLight(0xffffff, 0x8a8fb0, 2.2));
   for (const x of [-2.6, 0, 2.6]) { const l = new PointLight(0xffe2a0, 9, 9, 2); l.position.set(x, 2.5, -19.6); scene.add(l); }
   const fill = new PointLight(0xffffff, 12, 14, 2); fill.position.set(0, 3, -6); scene.add(fill);

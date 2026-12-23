@@ -67,14 +67,14 @@ def bin_unit(x, y, rz=0, w=1.7, d=.62):
     for k in range(30):
         off = Matrix.Rotation(rz, 3, "Z") @ Vector((-w / 2 + .1 + k * (w - .2) / 29, 0, 0))
         lift = .06 if k in (5, 13, 22) else 0
-        box(random.choice(SLEEVE), (x + off.x, y + off.y, .62 + lift), (.04 if w > d else .31, .31 if w > d else .04, .30), rz=rz, tilt=.12 if w > d else 0)
+        box(random.choice(SLEEVE), (x + off.x, y + off.y, .62 + lift), (.04 if w > d else .31, .31 if w > d else .04, .30), rz=rz)
 
 # zone 1 (y 2-9): central island of bins and two side runs
-for k, y in enumerate((3.0, 4.4, 5.8, 7.2)):
+for k, y in enumerate((2.4, 4.3, 6.2, 8.1)):  # bins are 1.7 long: spaced wider than that or they overlap and flicker
     bin_unit(0, y, rz=math.pi / 2, w=1.7, d=.62)
     bin_unit(-2.3, y, rz=math.pi / 2); bin_unit(2.3, y, rz=math.pi / 2)
 # a sign pole in the middle for the walk
-box("ink", (0, 1.4, 1.5), (.08, .08, 3)); box("pink", (0, 1.4, 2.6), (1.3, .08, .55))
+box("ink", (0, 1.4, 1.5), (.08, .08, 3)); box("pink", (0, 1.4, 2.6), (1.3, .14, .55))  # thicker than the pole, or their faces are coplanar and flicker
 
 # zone 2 (y 9-14): wall shelf of sleeves on the left, listening booth on the right
 for r, z in enumerate((.9, 1.4, 1.9, 2.4)):
@@ -92,7 +92,7 @@ box("yellow", (3.2, 10.3, 2.0), (.05, .05, .5))
 # zone 3 (y 14-17): the buying and selling counter
 box("pink", (0, 15.0, .55), (4.4, .9, 1.1)); box("ink", (0, 15.0, 1.12), (4.6, 1.0, .08))
 box("steel", (1.2, 15.0, 1.45), (.45, .4, .55)); box("blue", (-1.0, 15.0, 1.35), (.9, .35, .35))
-for k in range(10): box(random.choice(SLEEVE), (-1.5 + k * .035, 14.75, 1.3), (.31, .02, .30), tilt=-.1)
+for k in range(8): box(random.choice(SLEEVE), (-1.9, 14.62 + k * .05, 1.32), (.31, .02, .30))  # stacked along y, each in its own plane  # clear of the till box, no overlaps
 box("ink", (0, 17.6, 1.9), (5.6, .08, 2.6)); box("pink", (0, 17.53, 2.9), (4.2, .02, .5))
 for r, z in enumerate((1.0, 1.6, 2.2)):
     for k in range(60): box(random.choice(SLEEVE), (-2.7 + k * .09, 17.45, z), (.07, .02, .30))
@@ -123,7 +123,7 @@ def disc(name, c, r, rx):
     bmesh.ops.create_cone(b, cap_ends=True, segments=48, radius1=r, radius2=r, depth=.02, matrix=Matrix.Translation(c) @ Matrix.Rotation(rx, 4, "X"))
     b.to_mesh(me); b.free(); ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); me.materials.append(mat("ink"))
     lab = bpy.data.meshes.new(name + "_label"); b = bmesh.new()
-    bmesh.ops.create_cone(b, cap_ends=True, segments=32, radius1=r * .35, radius2=r * .35, depth=.026, matrix=Matrix.Translation(c) @ Matrix.Rotation(rx, 4, "X"))
+    bmesh.ops.create_cone(b, cap_ends=True, segments=32, radius1=r * .35, radius2=r * .35, depth=.04, matrix=Matrix.Translation(c) @ Matrix.Rotation(rx, 4, "X"))
     b.to_mesh(lab); b.free(); lo = bpy.data.objects.new(name + "_label", lab); bpy.context.collection.objects.link(lo); lab.materials.append(mat("pink" if "wall" not in name else "yellow"))
     lo.parent = ob
 for i, (x, y, z) in enumerate(((-1.4, 4.0, 2.7), (1.3, 6.0, 2.5), (-.3, 8.4, 2.8), (1.4, 2.2, 2.6))):
