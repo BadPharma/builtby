@@ -55,11 +55,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 // Spam traps: a hidden field real people never fill in, and a form submitted impossibly fast.
 // Both get a normal-looking "thanks" so bots learn nothing.
 if (($_POST['company_site'] ?? '') !== '') {
-    reply($wantsJson, 200, true, 'Thanks. I have your request and aim to reply the same working day.');
+    reply($wantsJson, 200, true, 'Thanks. I have your request and aim to reply within two working days.');
 }
 $t = $_POST['t'] ?? '';
 if ($t !== '' && ctype_digit($t) && (time() * 1000 - (int)$t) < 3000) {
-    reply($wantsJson, 200, true, 'Thanks. I have your request and aim to reply the same working day.');
+    reply($wantsJson, 200, true, 'Thanks. I have your request and aim to reply within two working days.');
 }
 
 $name = oneLine(clean((string)($_POST['name'] ?? ''), 100));
@@ -168,4 +168,4 @@ if ($sink) {
 if (!$sent) {
     reply($wantsJson, 500, false, 'Sorry, that did not send. Please email ' . TO . ' instead.');
 }
-reply($wantsJson, 200, true, 'Thanks. I have your request and aim to reply the same working day.');
+reply($wantsJson, 200, true, 'Thanks. I have your request and aim to reply within two working days.');
