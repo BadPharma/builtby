@@ -3,6 +3,6 @@
 # DEPLOYPATH must match the subdomain's document root in cPanel (Domains > builtby.amalsolomons.com).
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/builtby.amalsolomons.com/
+    - export DEPLOYPATH=$HOME/public_html/builtby.amalsolomons.com/
     - /bin/mkdir -p ${DEPLOYPATH}
     - /bin/cp -R *.html *.js *.php *.ico *.png *.txt *.xml style.css fonts img sites vendor .htaccess ${DEPLOYPATH}

@@ -17,3 +17,9 @@ AddType image/webp .webp
   ExpiresByType application/javascript "access plus 1 week"
   ExpiresByType text/javascript "access plus 1 week"
 </IfModule>
+
+# This folder sits inside public_html, so it inherits the main site's strict Content-Security-Policy.
+# Replace it with one that fits this site (own files only, inline styles and scripts allowed, no third parties).
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+</IfModule>
