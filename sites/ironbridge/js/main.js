@@ -11,11 +11,11 @@ if(!reduce&&gsap&&ScrollTrigger&&SplitText){
   gsap.to('.w3',{xPercent:-6,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   // each manifesto word is built letter by letter, scrubbed by scroll
   document.querySelectorAll('.big').forEach(el=>{
-    const s=new SplitText(el,{type:'chars',charsClass:'ch'});
+    const s=new SplitText(el,{type:'chars',charsClass:'ch',aria:'none'});
     gsap.from(s.chars,{yPercent:115,rotate:8,stagger:.06,ease:'power3.out',
       scrollTrigger:{trigger:el,start:'top 92%',end:'top 35%',scrub:.6}});
   });
-  gsap.utils.toArray('h2').forEach(h=>gsap.from(h.children,{xPercent:-40,opacity:.15,stagger:.15,
+  gsap.utils.toArray('h2').forEach(h=>gsap.from(h.children,{xPercent:-40,stagger:.15,
     scrollTrigger:{trigger:h,start:'top 90%',end:'top 70%',scrub:true}}));
   ScrollTrigger.refresh();};
   let done=false;const once=()=>{if(!done){done=true;go()}};

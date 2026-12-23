@@ -10,14 +10,10 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="banner"><span>Concept build by Amal Solomons. Fictional business, made to show my work.</span> <a href="../../index.html#work">Back to portfolio</a></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
+<header class="banner"><a href="../../index.html#work">Back to portfolio</a></header>
 
-<header class="top">
-  <a class="mark" href="#top">Ironbridge</a>
-  <nav aria-label="Main"><a href="#times">Timetable</a><a href="#join">Joining</a><a href="#visit">Visit</a></nav>
-</header>
 
 <main id="main">
 <section class="hero" id="top">
@@ -28,6 +24,11 @@
   </h1>
   <p class="lead">A small, serious boxing gym under a railway arch. Beginners on Monday, sparring on Thursday, nobody shouted at for turning up.</p>
   <a class="btn" href="#join">Book a free first session</a>
+  <nav class="jump" aria-label="Jump to">
+    <a href="#times"><b>1</b>Timetable<i>Every class, who coaches it, spaces left</i></a>
+    <a href="#join"><b>2</b>Joining<i>Free first night, then two ways to pay</i></a>
+    <a href="#visit"><b>3</b>Find us<i>The arch, the phone, the door</i></a>
+  </nav>
 </section>
 
 <section class="manifesto" id="manifesto" aria-label="How we train">
@@ -109,7 +110,7 @@
   </div>
 </section>
 
-<footer><p>Concept build by Amal Solomons.</p></footer>
+<footer><nav aria-label="Footer"><a href="#top">Top</a><a href="#times">Timetable</a><a href="#join">Joining</a><a href="#visit">Find us</a></nav><p>Concept build by Amal Solomons. Fictional business: all names and details are invented.</p></footer>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
