@@ -11,7 +11,7 @@ const FROM = 'quote@builtby.amalsolomons.com';   // must be an address on the si
 const LIMITS = [[5, 3600], [20, 86400]];          // per visitor: 5 an hour, 20 a day
 const GLOBAL_LIMIT = [60, 3600];                  // everyone together: 60 an hour
 const NEEDS = ['Fix a problem on my site', 'One-page site', 'Refresh my existing site',
-    'Business website', 'Business website (up to five pages)', 'Online shop', 'Not sure yet'];
+    'Business website', 'Business website (up to five pages)', 'Online shop', 'Hosting for my site', 'Not sure yet'];
 const CONTENT = ['Not sure', 'Yes, both', 'Some', 'No, I would like help'];
 
 header('Cache-Control: no-store');
