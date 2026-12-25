@@ -28,7 +28,7 @@ header.top{position:sticky;top:0}
 nav{width:auto}
 nav .btn{margin-left:.5rem}
 }
-@media (max-width:899px){nav .btn{margin-left:auto}.avail{flex-basis:100%;order:3;min-height:0}.avail{display:none}}
+@media (max-width:899px){.bar{position:relative;padding-block:.35rem 0}nav{gap:0 clamp(.6rem,3.5vw,1.25rem)}nav a:not(.btn){font-size:clamp(.875rem,4vw,.95rem)}nav .btn{position:absolute;top:.35rem;right:1.25rem}.avail{flex-basis:100%;order:3;min-height:0}.avail{display:none}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--ink);color:var(--paper);padding:.6rem 1.3rem;text-decoration:none;font:600 1rem "Familjen Grotesk",system-ui,sans-serif;border:1px solid var(--ink);border-radius:999px;cursor:pointer}
 .btn:hover{background:var(--acc);border-color:var(--acc);color:var(--paper)}
@@ -118,3 +118,9 @@ footer a{color:var(--ink);display:inline-block;padding:.6rem 0}
 .steps+.incl{margin-top:2rem}
 .terms-h{font-size:1.1rem;margin:2rem 0 .6rem}
 .steps+.terms-h+.incl{margin-top:0}
+.quote [hidden],.btn[hidden]{display:none}
+.quote .letter{font-size:1.15rem;line-height:1.7;border-left:2px solid var(--acc);padding-left:1rem;overflow-wrap:anywhere}
+.qlink{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline dotted;text-underline-offset:.2em}
+.qlink:hover{color:var(--acc)}
+.qnav{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem}
+.qnav .qlink{color:var(--mute);min-height:44px}

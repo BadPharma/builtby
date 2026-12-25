@@ -56,25 +56,95 @@ if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
 }
 document.getElementById('email').href = `mailto:${email}?subject=${encodeURIComponent('Website enquiry')}`;
 
-// Quote request: posted to quote.php, which emails it to the site owner.
+// Quote request: asked one question at a time, building a letter; posted to quote.php, which emails it to the site owner.
+// Without JS the plain form shows as it is in the HTML.
 const qf = document.getElementById('quote');
 if (qf) {
   const msg = document.getElementById('qmsg'), f = qf.elements, btn = qf.querySelector('button[type=submit]');
   f.t.value = Date.now();
+
+  // Required questions first. Each entry: field name, how its answer reads in the letter.
+  const steps = [
+    ['name', (v) => `Hi Amal, I'm ${v}.`], ['need', (v) => `What I need: ${v}.`], ['about', (v) => `About us: ${v}`],
+    ['email', (v) => `Reply to me at ${v}.`], ['biz', (v) => `The business or project is ${v}.`], ['url', (v) => `Current website: ${v}`],
+    ['content', (v) => `Text and photos ready: ${v}.`], ['when', (v) => `I'd like it live: ${v}.`], ['more', (v) => `Also: ${v}`],
+  ];
+  const required = steps.filter(([k]) => f[k].required).length, last = steps.length;
+  let at = 0, reviewed = false; // once reviewed, editing an answer returns straight to the review
+  const el = (tag, props) => Object.assign(document.createElement(tag), props);
+  const letter = el('p', { className: 'letter' }), count = el('p', { className: 'note' }), nav = el('p', { className: 'qnav' });
+  const back = el('button', { type: 'button', className: 'btn alt', textContent: 'Back' });
+  const next = el('button', { type: 'submit', className: 'btn' });
+  const rest = el('button', { type: 'button', className: 'qlink', textContent: 'Skip the rest and review' });
+  const send = btn.parentElement;
+  nav.append(back, next, rest);
+  qf.prepend(letter, count);
+  send.before(nav);
+
+  const filled = (k) => f[k].value.trim() && f[k].value !== 'Not sure';
+  const problem = (k) => {
+    if (f[k].required && !f[k].value.trim()) return 'Please answer this one, it helps me quote.';
+    if (!f[k].checkValidity()) return k === 'email' ? 'Please check your email address.' : 'Please start the website address with https://';
+    return '';
+  };
+  const label = () => { if (at < last) next.textContent = reviewed ? 'Done' : !f[steps[at][0]].required && !filled(steps[at][0]) ? 'Skip' : 'Next'; };
+
+  const show = (n, focus = true) => {
+    at = n;
+    reviewed ||= n === last;
+    msg.textContent = '';
+    letter.textContent = '';
+    steps.forEach(([k, say], i) => {
+      f[k].closest('label').hidden = i !== at;
+      if (i === at || !filled(k)) return;
+      const b = el('button', { type: 'button', className: 'qlink', textContent: say(f[k].value.trim()), title: 'Change this answer' });
+      b.addEventListener('click', () => show(i));
+      letter.append(b, ' ');
+    });
+    letter.hidden = !letter.childElementCount;
+    count.textContent = at < last ? `Question ${at + 1} of ${last}` : 'Here is your note. Tap any line to change it.';
+    back.hidden = !at;
+    next.hidden = at === last;
+    rest.hidden = reviewed || at < required || at === last;
+    send.hidden = at !== last;
+    label();
+    if (!focus) return;
+    const target = at < last ? f[steps[at][0]] : btn;
+    target.focus({ preventScroll: true });
+    if (!reduce) gsap.from(target.closest('label, p'), { y: 12, opacity: 0, duration: 0.3 });
+  };
+  back.addEventListener('click', () => show(at - 1));
+  rest.addEventListener('click', () => { const p = problem(steps[at][0]); if (p) { msg.textContent = p; f[steps[at][0]].focus(); } else show(last); });
+  qf.addEventListener('input', label);
+
+  // Hidden until someone asks for a quote.
+  const start = el('button', { type: 'button', className: 'btn', textContent: 'Start your quote' });
+  const open = () => {
+    if (!qf.hidden) return;
+    qf.hidden = false; start.hidden = true;
+    show(0);
+  };
+  qf.before(start);
+  qf.hidden = true;
+  start.addEventListener('click', open);
+  document.querySelectorAll('a[href="#contact"]').forEach((a) => a.addEventListener('click', () => setTimeout(open))); // after the jump, which would drop focus
+  if (location.hash === '#contact') open();
+
   qf.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const miss = ['name', 'email', 'need', 'about'].filter((k) => !f[k].value.trim());
-    if (miss.length || !f.email.checkValidity() || !f.url.checkValidity()) {
-      const bad = miss.length ? f[miss[0]] : (!f.email.checkValidity() ? f.email : f.url);
-      msg.textContent = bad === f.email ? 'Please check your email address.' : bad === f.url ? 'Please start the website address with https://' : 'Please fill in your name, email, what you need and what your business does.';
-      bad.focus(); return;
+    if (at < last) {
+      const p = problem(steps[at][0]);
+      if (p) { msg.textContent = p; f[steps[at][0]].focus(); } else show(reviewed ? last : at + 1);
+      return;
     }
+    const bad = steps.findIndex(([k]) => problem(k));
+    if (bad >= 0) { const p = problem(steps[bad][0]); show(bad); msg.textContent = p; return; }
     btn.disabled = true; msg.textContent = 'Sending...';
     try {
       const res = await fetch(qf.action, { method: 'POST', body: new FormData(qf), headers: { Accept: 'application/json' } });
       const data = await res.json();
       msg.textContent = data.message;
-      if (data.ok) { qf.reset(); qf.querySelectorAll('label,button').forEach((el) => { el.hidden = true; }); }
+      if (data.ok) { qf.reset(); [letter, count, nav, send, ...qf.querySelectorAll('label, .note:not(#qmsg)')].forEach((x) => { x.hidden = true; }); }
     } catch {
       msg.textContent = `Sorry, that did not send. Please email ${email} instead.`;
     }
